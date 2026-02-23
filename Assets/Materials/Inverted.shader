@@ -48,11 +48,13 @@ Shader "Custom/Inverted"
 
             half4 frag(Varyings OUT) : SV_Target
             {
-                float alpha = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, OUT.uv).a;
+                float4 texColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, OUT.uv);
 
-                float4 finalColor = 1 - OUT.color;
+                float4 mainColor = texColor * OUT.color;
                 
-                return half4(finalColor.rgb, 1);
+                float3 invertedRGB = 1.0 - mainColor.rgb;
+                
+                return half4(invertedRGB.rgb, mainColor.a);
             }
             ENDHLSL
         }
