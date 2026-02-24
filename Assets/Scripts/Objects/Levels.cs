@@ -5,7 +5,6 @@ namespace Objects
     [CreateAssetMenu(fileName = "Levels", menuName = "Scriptable Objects/Levels")]
     public class Levels : ScriptableObject
     {
-        
         [SerializeField] private GameObject[] _levels;
 
         public GameObject GetLevelById(int id)

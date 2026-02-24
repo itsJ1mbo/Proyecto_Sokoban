@@ -10,7 +10,7 @@ public class GoalComponent : MonoBehaviour
             LevelManager.Instance.NextLevel();
     }
 
-    private void Start()
+    private void Awake()
     {
         _tr = transform;
     }
