@@ -1,14 +1,15 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMove : MonoBehaviour
+public class PlayerMove : MonoBehaviour, ISnapshotable
 {
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private LayerMask _wallMask;
     [SerializeField] private LayerMask _boxMask;
     
     [SerializeField] private int _squaresPerMove = 1;
-    [SerializeField] private float _speed = 10;
+    [SerializeField] private float _moveDuration = 0.2f;
     [SerializeField] private float _stepCooldown = 0.2f;
     
     private Transform _tr;
@@ -22,20 +23,17 @@ public class PlayerMove : MonoBehaviour
 
     private void Move()
     {
-        _tr.position = Vector3.MoveTowards(_tr.position, _targetPos, _speed * Time.deltaTime);
-        
-        if (Vector3.Distance(_tr.position, _targetPos) > 0.001f)
-            return;
-        
-        _lastMove = Time.time;
-        _moving = false;
-        _tr.position = _targetPos;
+        _tr.DOMove(_targetPos, _moveDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() =>
+            {
+                _moving = false;
+                _lastMove = Time.time;
+            });
     }
 
-    private void ProcessInput()
+    private void ProcessInput(Vector2 input)
     {
-        Vector2 input = _moveAction.action.ReadValue<Vector2>();
-        
         _dir = GetDirection(input).normalized;
         _targetPos = _tr.position + _dir * _squaresPerMove;
         
@@ -48,14 +46,17 @@ public class PlayerMove : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(_tr.position, _dir, _halfSquares, _boxMask);
         if (hit.collider)
         {
-            if (!_levelManager.GetPushableByObj(hit.collider.gameObject).Push(_dir, _squaresPerMove, _targetPos, _speed))
+            if (!_levelManager.GetPushableByObj(hit.collider.gameObject).Push(_dir, _squaresPerMove, _targetPos, _moveDuration))
             {
                 _moving = false;
                 return;
             }
         }
         
+        GameManager.Instance.SaveSnapshot();
+        
         _moving = true;
+        Move();
     }
     
     public void Teleport(Vector3 newPos)
@@ -88,19 +89,31 @@ public class PlayerMove : MonoBehaviour
 
     private void Update()
     {
-        if (Time.time - _lastMove >= _stepCooldown && !_moving)
+        if (_moving) return;
+        
+        Vector2 input = _moveAction.action.ReadValue<Vector2>();
+        
+        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero)
         {
-            ProcessInput();
+            ProcessInput(input);
         }
+    }
 
-        if (_moving)
-        {
-            Move();
-        }
+    public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
+    {
+        Position = transform.position,
+        Enabled = enabled
+    };
 
-        if (_moveAction.action.WasReleasedThisFrame())
-        {
-            _lastMove = Time.time;
-        }
+    public void RestoreState(GameManager.ObjectState state)
+    {
+        _tr.DOKill();
+        _moving = true;
+
+        _tr.DOMove(state.Position, 0.2f)
+            .SetEase(Ease.OutSine)
+            .OnComplete(() => _moving = false);
+
+        enabled = state.Enabled;
     }
 }
