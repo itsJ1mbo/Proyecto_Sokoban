@@ -261,7 +261,7 @@ MonoBehaviour:
     m_Bits: 256
   _squaresPerMove: 1
   _speed: 10
-  _stepCooldown: 0.25
+  _stepCooldown: 0.1
 --- !u!61 &8402474446890072235
 BoxCollider2D:
   m_ObjectHideFlags: 0

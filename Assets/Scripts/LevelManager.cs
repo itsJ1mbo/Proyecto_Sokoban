@@ -9,15 +9,21 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private Levels _levels;
     [SerializeField] private GameObject _player;
 
-    private Dictionary<GameObject, PushableObject> _pushableCache;
+    private Dictionary<GameObject, PushableObject> _pushableCache = new Dictionary<GameObject, PushableObject>();
     private PlayerMove _move;
-    private GameObject _currentLevel;
+    private GameObject _currentLevelObj;
+    private Level _currentLevel;
     
     private int _currentLevelId = 0;
 
     public PushableObject GetPushableByObj(GameObject obj)
     {
         return _pushableCache.GetValueOrDefault(obj);
+    }
+    
+    public List<ISnapshotable> GetSnapshotables()
+    {
+        return _currentLevel.GetSnapshotables();
     }
 
     private void RefreshCache(PushableObject[] boxesInLevel)
@@ -32,29 +38,29 @@ public class LevelManager : MonoBehaviour
 
     public void NextLevel()
     {
-        if(_currentLevel)
-            Destroy(_currentLevel);
+        if(_currentLevelObj)
+            Destroy(_currentLevelObj);
         
         _currentLevelId++;
-        _currentLevel = InstantiateLevel();
+        _currentLevelObj = InstantiateLevel();
     }
 
     public void SetLevelById(int id)
     {
-        if(_currentLevel) 
-            Destroy(_currentLevel);
+        if(_currentLevelObj) 
+            Destroy(_currentLevelObj);
         
         _currentLevelId = id;
-        _currentLevel = InstantiateLevel();
+        _currentLevelObj = InstantiateLevel();
     }
 
     private GameObject InstantiateLevel()
     {
         GameObject levelObj = Instantiate(_levels.GetLevelById(_currentLevelId), Vector3.zero, Quaternion.identity);
-        Level levelCmp = levelObj.GetComponent<Level>();
+        _currentLevel = levelObj.GetComponent<Level>();
         
-        RefreshCache(levelCmp.GetBoxesInLevel());
-        _move.Teleport(levelCmp.GetPlayerSpawn().position);
+        RefreshCache(_currentLevel.GetBoxesInLevel());
+        _move.Teleport(_currentLevel.GetPlayerSpawn().position);
         
         return levelObj;
     }
@@ -72,11 +78,9 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         _move = _player.GetComponent<PlayerMove>();
-        _pushableCache = new Dictionary<GameObject, PushableObject>();
-        _currentLevel = InstantiateLevel();
+        _currentLevelObj = InstantiateLevel();
     }
 }

@@ -1,6 +1,7 @@
+using DG.Tweening;
 using UnityEngine;
 
-public class PushableObject : MonoBehaviour
+public class PushableObject : MonoBehaviour, ISnapshotable
 {
     [SerializeField] private LayerMask _wallMask;
     [SerializeField] private LayerMask _boxMask;
@@ -9,11 +10,13 @@ public class PushableObject : MonoBehaviour
     private LevelManager _levelManager;
     
     private Vector3 _targetPos;
-    private float _speed;
+    private float _duration;
     private bool _moving;
     
-    public bool Push(Vector3 dir, float squares, Vector3 callerTarget, float speed)
+    public bool Push(Vector3 dir, float squares, Vector3 callerTarget, float moveDuration)
     {
+        if (_moving) return false;
+        
         Vector3 target = callerTarget + (dir.normalized * squares);
         
         if (Physics2D.Raycast(_tr.position, dir, squares * 0.5f, _wallMask)) 
@@ -22,40 +25,50 @@ public class PushableObject : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(_tr.position, dir, squares * 0.5f, _boxMask);
         if (hit.collider)
         {
-            if(!_levelManager.GetPushableByObj(hit.collider.gameObject).Push(dir, squares, target, speed))
+            if(!_levelManager.GetPushableByObj(hit.collider.gameObject).Push(dir, squares, target, moveDuration))
                 return false;
         }
         
         _moving = true;
         _targetPos = target;
-        _speed = speed;
+        _duration = moveDuration;
+        
+        Move();
         
         return true;
     }
 
     private void Move()
     {
-        _tr.position = Vector3.MoveTowards(_tr.position, _targetPos, _speed * Time.deltaTime);
-
-        if (Vector3.Distance(_tr.position, _targetPos) > 0.001f)
-            return;
-        
-        _tr.position = _targetPos;
-        _moving = false;
+        _tr.DOMove(_targetPos, _duration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() =>
+            {
+                _moving = false;
+            });
     }
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         _tr = transform;
         _levelManager = LevelManager.Instance;
     }
 
-    private void Update()
+    public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
     {
-        if (_moving)
-        {
-            Move();
-        }
+        Position = transform.position,
+        Enabled = enabled
+    };
+
+    public void RestoreState(GameManager.ObjectState state)
+    {
+        _tr.DOKill();
+        _moving = true;
+
+        _tr.DOMove(state.Position, 0.2f)
+            .SetEase(Ease.OutSine)
+            .OnComplete(() => _moving = false);
+
+        enabled = state.Enabled;
     }
 }
