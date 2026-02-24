@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,99 +5,81 @@ public class ChangeLayout : MonoBehaviour
 {
     [SerializeField] private Transform _inverterObject;
     [SerializeField] private Vector3 _finalScale;
-    
-    [SerializeField] private float _speed;
+    [SerializeField] private float _duration = 1f;
     [SerializeField] private bool _fixed;
-    
-    private PlayerMove _go;
+    [SerializeField] private AnimationCurve _scalingCurve = AnimationCurve.Linear(0, 0, 1, 1);
+
+    private PlayerMove _playerMove;
     private Transform _tr;
+    private Coroutine _scaleCoroutine;
     
-    private Vector3 _targetScale;
     private bool _locked;
-
-    private enum STATE
-    {
-        STOP,
-        OUT,
-        IN
-    }
-    
-    private STATE _state;
-    private STATE _lastState;
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        if (_tr.position != other.transform.position || _locked) return;
-        
-        _locked = true;
-        
-        switch (_state)
-        {
-            case STATE.IN:
-                _state = STATE.OUT;
-                break;
-            case STATE.OUT:
-                _state = STATE.IN;
-                break;
-            case STATE.STOP:
-                _state = _lastState == STATE.IN ? STATE.OUT : STATE.IN; 
-                break;
-            default:
-                break;
-        }
-        
-        if (_fixed)
-        {
-            _go = other.GetComponent<PlayerMove>();
-            _go.enabled = false;
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        _lastState = _state;
-        _state = STATE.STOP;
-        
-        _locked = false;
-    }
+    private bool _isScalingOut;
 
     private void Start()
     {
         _tr = transform;
-        
-        _state = STATE.STOP;
-        _lastState = STATE.IN;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerStay2D(Collider2D other)
     {
-        switch (_state)
+        if (_tr.position != other.transform.position || _locked) return;
+
+        _locked = true;
+
+        _isScalingOut = !_isScalingOut;
+        Vector3 target = _isScalingOut ? _finalScale : Vector3.zero;
+
+        if (_fixed)
         {
-            case STATE.IN:
-                _inverterObject.localScale = Vector3.MoveTowards(_inverterObject.localScale, new Vector3(0, 0, 0), _speed * Time.deltaTime);
-                break;
-            case STATE.OUT:
-                _inverterObject.localScale = Vector3.MoveTowards(_inverterObject.localScale, _finalScale, _speed * Time.deltaTime);
-                break;
-            case STATE.STOP:
-            default:
-                break;
+            _playerMove = other.GetComponent<PlayerMove>();
+            if (_playerMove) _playerMove.enabled = false;
         }
 
-        if (!_fixed) return;
-        
-        switch (_state)
+        if (_scaleCoroutine != null) StopCoroutine(_scaleCoroutine);
+        _scaleCoroutine = StartCoroutine(ScaleRoutine(target));
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (_scaleCoroutine != null)
         {
-            case STATE.IN:
-                if (_inverterObject.localScale.x <= 0) _go.enabled = true;
-                break;
-            case STATE.OUT:
-                if (_inverterObject.localScale.x >= _finalScale.x) _go.enabled = true;
-                break;
-            case STATE.STOP:
-            default:
-                break;
+            StopCoroutine(_scaleCoroutine);
+            _scaleCoroutine = null;
         }
+        
+        _locked = false;
+    }
+
+    private IEnumerator ScaleRoutine(Vector3 targetScale)
+    {
+        if (_duration <= 0)
+        {
+            _inverterObject.localScale = targetScale;
+            if (_fixed && _playerMove) _playerMove.enabled = true;
+            _scaleCoroutine = null;
+            yield break;
+        }
+        
+        float elapsed = 0;
+        Vector3 startScale = _inverterObject.localScale;
+
+        while (elapsed < _duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / _duration);
+
+            float curveValue = _scalingCurve.Evaluate(t);
+            
+            _inverterObject.localScale = Vector3.Lerp(startScale, targetScale, curveValue);
+            yield return null;
+        }
+
+        _inverterObject.localScale = targetScale;
+        
+        if (_fixed && _playerMove)
+            _playerMove.enabled = true;
+
+        _scaleCoroutine = null;
     }
 }
