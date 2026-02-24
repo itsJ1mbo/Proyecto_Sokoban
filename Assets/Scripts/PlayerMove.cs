@@ -76,29 +76,6 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         return Vector3.zero;
     }
     
-    private void Awake()
-    {
-        _tr = transform;
-    }
-
-    private void Start()
-    {
-        _halfSquares = _squaresPerMove * 0.5f;
-        _levelManager = LevelManager.Instance;
-    }
-
-    private void Update()
-    {
-        if (_moving) return;
-        
-        Vector2 input = _moveAction.action.ReadValue<Vector2>();
-        
-        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero)
-        {
-            ProcessInput(input);
-        }
-    }
-
     public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
     {
         Position = transform.position,
@@ -115,5 +92,28 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
             .OnComplete(() => _moving = false);
 
         enabled = state.Enabled;
+    }
+    
+    private void Awake()
+    {
+        _tr = transform;
+        _halfSquares = _squaresPerMove * 0.5f;
+    }
+
+    private void Start()
+    {
+        _levelManager = LevelManager.Instance;
+    }
+
+    private void Update()
+    {
+        if (_moving) return;
+        
+        Vector2 input = _moveAction.action.ReadValue<Vector2>();
+        
+        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero)
+        {
+            ProcessInput(input);
+        }
     }
 }

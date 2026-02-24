@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 
@@ -48,12 +49,6 @@ public class PushableObject : MonoBehaviour, ISnapshotable
             });
     }
     
-    private void Start()
-    {
-        _tr = transform;
-        _levelManager = LevelManager.Instance;
-    }
-
     public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
     {
         Position = transform.position,
@@ -70,5 +65,15 @@ public class PushableObject : MonoBehaviour, ISnapshotable
             .OnComplete(() => _moving = false);
 
         enabled = state.Enabled;
+    }
+
+    private void Awake()
+    {
+        _tr = transform;
+    }
+
+    private void Start()
+    {
+        _levelManager = LevelManager.Instance;
     }
 }
