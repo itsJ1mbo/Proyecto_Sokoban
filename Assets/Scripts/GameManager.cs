@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Pool;
@@ -56,6 +57,7 @@ public class GameManager : MonoBehaviour
     private Dictionary<GameObject, PushableObject> _pushableCache = new Dictionary<GameObject, PushableObject>();
     private Stack<List<SnapshotEntry>> _history = new Stack<List<SnapshotEntry>>();
     private List<ISnapshotable> _currentLevelSnapshotables = new List<ISnapshotable>();
+    private CinemachineCamera _camera;
     private LevelManager _levelManager;
     private PlayerMove _playerMove;
 
@@ -82,12 +84,19 @@ public class GameManager : MonoBehaviour
         _currentLevelSnapshotables.Clear();
         _currentLevelSnapshotables = info.SnapshotableObjects;
         
+        _camera = info.LevelCamera;
+        
         _player.GetComponent<PlayerMove>().enabled = true;
     }
 
     public PushableObject GetPushableByObj(GameObject obj)
     {
         return _pushableCache.GetValueOrDefault(obj);
+    }
+
+    public CinemachineCamera GetCamera()
+    {
+        return _camera;
     }
 
     public void SaveSnapshot()
