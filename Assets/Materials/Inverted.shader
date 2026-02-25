@@ -1,60 +1,73 @@
-Shader "Custom/Inverted"
+Shader "Custom/URP/SpriteInvertOverlay"
 {
     Properties
     {
-        [MainTexture] _MainTex ("Sprite Texture", 2D) = "white" {}
+        _AlphaCutoff ("Alpha Cutoff", Range(0,1)) = 0.01
     }
+
     SubShader
     {
-        Tags { "RenderType"="Transparent" "RenderPipeline" = "UniversalRenderPipeline" "Queue"="Transparent" }
-        
+        Tags
+        {
+            "RenderType"     = "Transparent"
+            "Queue"          = "Transparent"
+            "RenderPipeline" = "UniversalPipeline"
+        }
+
+        Blend SrcAlpha OneMinusSrcAlpha
+        Cull Off
+        ZWrite Off
+        ZTest Greater
+
         Pass
         {
-            ZTest Greater
-            ZWrite Off
-            Blend SrcAlpha OneMinusSrcAlpha
+            Name "InvertedPass"
 
             HLSLPROGRAM
-            #pragma vertex vert
+            #pragma vertex   vert
             #pragma fragment frag
+
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                float2 uv : TEXCOORD0;
-                float4 color : COLOR;
+                float2 uv         : TEXCOORD0;
+                float4 color      : COLOR;
             };
-            
+
             struct Varyings
             {
-                float4 positionCS : SV_POSITION;
-                float2 uv : TEXCOORD0;
-                float4 color : COLOR;
+                float4 positionHCS : SV_POSITION;
+                float2 uv          : TEXCOORD0;
+                float4 color       : COLOR;
             };
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
-            float4 _HiddenColor;
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
+                float  _AlphaCutoff;
+            CBUFFER_END
 
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
-                OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
-                OUT.uv = IN.uv;
+                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
+                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
                 OUT.color = IN.color;
                 return OUT;
             }
 
-            half4 frag(Varyings OUT) : SV_Target
+            half4 frag(Varyings IN) : SV_Target
             {
-                float4 texColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, OUT.uv);
+                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                col *= IN.color;
+                clip(col.a - _AlphaCutoff);
 
-                float4 mainColor = texColor * OUT.color;
-                
-                float3 invertedRGB = 1.0 - mainColor.rgb;
-                
-                return half4(invertedRGB.rgb, mainColor.a);
+                col.rgb = 1.0 - col.rgb;
+                return col;
             }
             ENDHLSL
         }
