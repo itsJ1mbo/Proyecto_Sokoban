@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Objects;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -9,6 +10,7 @@ public class LevelManager : MonoBehaviour
     {
         public List<PushableObject> PushableObjects;
         public List<ISnapshotable> SnapshotableObjects;
+        public CinemachineCamera LevelCamera;
     }
     
     public static LevelManager Instance { get; private set; }
@@ -51,7 +53,8 @@ public class LevelManager : MonoBehaviour
         LevelInfo info = new LevelInfo()
         {
             PushableObjects = _currentLevel.GetBoxesInLevel(),
-            SnapshotableObjects = _currentLevel.GetSnapshotables()
+            SnapshotableObjects = _currentLevel.GetSnapshotables(),
+            LevelCamera = _currentLevel.GetLevelCamera()
         };
         
         _onLevelLoaded?.Invoke(info);

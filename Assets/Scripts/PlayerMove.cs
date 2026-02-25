@@ -8,6 +8,8 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     [SerializeField] private LayerMask _wallMask;
     [SerializeField] private LayerMask _boxMask;
     
+    [Header("Propiedades de la animacion")]
+    [Space(7)]
     [SerializeField] private int _squaresPerMove = 1;
     [SerializeField] private float _moveDuration = 0.2f;
     [SerializeField] private float _stepCooldown = 0.2f;
