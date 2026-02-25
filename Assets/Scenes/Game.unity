@@ -430,6 +430,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   _levels: {fileID: 11400000, guid: 58f6227549af7094fb8a818e7fbe3e6e, type: 2}
   _player: {fileID: 1514990891}
+  _onLevelLoaded:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1022339475}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: InitializeLevel
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1514990891 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7400957297531627522, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
@@ -447,6 +462,10 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 1514990891}
+    - target: {fileID: 2161859676248306911, guid: bff4dcf8c9f35ff47a15ba5e483c6735, type: 3}
+      propertyPath: _undoDuration
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3210254909180535564, guid: bff4dcf8c9f35ff47a15ba5e483c6735, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.78996
@@ -504,6 +523,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5826210110149087498, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
+      propertyPath: _stepCooldown
+      value: 0.08
+      objectReference: {fileID: 0}
     - target: {fileID: 7162464443998557388, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
