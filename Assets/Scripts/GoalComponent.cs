@@ -7,7 +7,7 @@ public class GoalComponent : MonoBehaviour
     private void OnTriggerStay2D(Collider2D other)
     {
         if (other.transform.position == _tr.position)
-            LevelManager.Instance.NextLevel();
+            GameManager.Instance.NextLevel();
     }
 
     private void Awake()

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -6,7 +5,7 @@ using UnityEngine;
 public class Level : MonoBehaviour
 {
     [SerializeField] private Transform _playerSpawn;
-    [SerializeField] private PushableObject[] _boxesInLevel;
+    [SerializeField] private List<PushableObject> _boxesInLevel;
     
     private List<ISnapshotable> _snapshotables = new List<ISnapshotable>();
 
@@ -15,7 +14,7 @@ public class Level : MonoBehaviour
         return _playerSpawn;
     }
 
-    public PushableObject[] GetBoxesInLevel()
+    public List<PushableObject> GetBoxesInLevel()
     {
         return _boxesInLevel;
     }
@@ -27,7 +26,7 @@ public class Level : MonoBehaviour
 
     private void OnValidate()
     {
-        _boxesInLevel = GetComponentsInChildren<PushableObject>();
+        _boxesInLevel = GetComponentsInChildren<PushableObject>().ToList();
     }
 
     private void Awake()

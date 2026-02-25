@@ -13,7 +13,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     [SerializeField] private float _stepCooldown = 0.2f;
     
     private Transform _tr;
-    private LevelManager _levelManager;
+    private GameManager _gameManager;
     
     private float _lastMove;
     private Vector3 _targetPos;
@@ -23,6 +23,8 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
 
     private void Move()
     {
+        _moving = true;
+        
         _tr.DOMove(_targetPos, _moveDuration)
             .SetEase(Ease.OutQuad)
             .OnComplete(() =>
@@ -46,7 +48,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         RaycastHit2D hit = Physics2D.Raycast(_tr.position, _dir, _halfSquares, _boxMask);
         if (hit.collider)
         {
-            if (!_levelManager.GetPushableByObj(hit.collider.gameObject).Push(_dir, _squaresPerMove, _targetPos, _moveDuration))
+            if (!_gameManager.GetPushableByObj(hit.collider.gameObject).Push(_dir, _squaresPerMove, _targetPos, _moveDuration))
             {
                 _moving = false;
                 return;
@@ -55,15 +57,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         
         GameManager.Instance.SaveSnapshot();
         
-        _moving = true;
         Move();
-    }
-    
-    public void Teleport(Vector3 newPos)
-    {
-        _tr.position = newPos;
-        _targetPos = newPos;
-        _moving = false;
     }
 
     private static Vector3 GetDirection(Vector2 input)
@@ -82,14 +76,18 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         Enabled = enabled
     };
 
-    public void RestoreState(GameManager.ObjectState state)
+    public void RestoreState(GameManager.ObjectState state, float duration)
     {
         _tr.DOKill();
         _moving = true;
 
-        _tr.DOMove(state.Position, 0.2f)
+        _tr.DOMove(state.Position, duration)
             .SetEase(Ease.OutSine)
-            .OnComplete(() => _moving = false);
+            .OnComplete(() =>
+            {
+                _moving = false;
+                GameManager.Instance.ReportUndoFinished();
+            });
 
         enabled = state.Enabled;
     }
@@ -102,7 +100,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
 
     private void Start()
     {
-        _levelManager = LevelManager.Instance;
+        _gameManager = GameManager.Instance;
     }
 
     private void Update()
@@ -111,7 +109,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         
         Vector2 input = _moveAction.action.ReadValue<Vector2>();
         
-        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero)
+        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero && !_gameManager.Undoing)
         {
             ProcessInput(input);
         }

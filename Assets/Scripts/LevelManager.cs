@@ -1,40 +1,27 @@
 using System.Collections.Generic;
 using Objects;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class LevelManager : MonoBehaviour
 {
+    public struct LevelInfo
+    {
+        public List<PushableObject> PushableObjects;
+        public List<ISnapshotable> SnapshotableObjects;
+    }
+    
     public static LevelManager Instance { get; private set; }
 
     [SerializeField] private Levels _levels;
     [SerializeField] private GameObject _player;
+    [SerializeField] private UnityEvent<LevelInfo> _onLevelLoaded;
 
-    private Dictionary<GameObject, PushableObject> _pushableCache = new Dictionary<GameObject, PushableObject>();
     private PlayerMove _move;
     private GameObject _currentLevelObj;
     private Level _currentLevel;
     
-    private int _currentLevelId = 0;
-
-    public PushableObject GetPushableByObj(GameObject obj)
-    {
-        return _pushableCache.GetValueOrDefault(obj);
-    }
-    
-    public List<ISnapshotable> GetSnapshotables()
-    {
-        return _currentLevel.GetSnapshotables();
-    }
-
-    private void RefreshCache(PushableObject[] boxesInLevel)
-    {
-        _pushableCache.Clear();
-        
-        foreach (var box in boxesInLevel)
-        {
-            _pushableCache.Add(box.gameObject, box);
-        }
-    }
+    private int _currentLevelId = -1;
 
     public void NextLevel()
     {
@@ -59,8 +46,15 @@ public class LevelManager : MonoBehaviour
         GameObject levelObj = Instantiate(_levels.GetLevelById(_currentLevelId), Vector3.zero, Quaternion.identity);
         _currentLevel = levelObj.GetComponent<Level>();
         
-        RefreshCache(_currentLevel.GetBoxesInLevel());
-        _move.Teleport(_currentLevel.GetPlayerSpawn().position);
+        _player.transform.position = _currentLevel.GetPlayerSpawn().position;
+
+        LevelInfo info = new LevelInfo()
+        {
+            PushableObjects = _currentLevel.GetBoxesInLevel(),
+            SnapshotableObjects = _currentLevel.GetSnapshotables()
+        };
+        
+        _onLevelLoaded?.Invoke(info);
         
         return levelObj;
     }
@@ -81,6 +75,5 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         _move = _player.GetComponent<PlayerMove>();
-        _currentLevelObj = InstantiateLevel();
     }
 }

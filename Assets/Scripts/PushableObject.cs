@@ -1,4 +1,3 @@
-using System;
 using DG.Tweening;
 using UnityEngine;
 
@@ -8,7 +7,7 @@ public class PushableObject : MonoBehaviour, ISnapshotable
     [SerializeField] private LayerMask _boxMask;
     
     private Transform _tr;
-    private LevelManager _levelManager;
+    private GameManager _gameManager;
     
     private Vector3 _targetPos;
     private float _duration;
@@ -26,7 +25,7 @@ public class PushableObject : MonoBehaviour, ISnapshotable
         RaycastHit2D hit = Physics2D.Raycast(_tr.position, dir, squares * 0.5f, _boxMask);
         if (hit.collider)
         {
-            if(!_levelManager.GetPushableByObj(hit.collider.gameObject).Push(dir, squares, target, moveDuration))
+            if(!_gameManager.GetPushableByObj(hit.collider.gameObject).Push(dir, squares, target, moveDuration))
                 return false;
         }
         
@@ -55,14 +54,18 @@ public class PushableObject : MonoBehaviour, ISnapshotable
         Enabled = enabled
     };
 
-    public void RestoreState(GameManager.ObjectState state)
+    public void RestoreState(GameManager.ObjectState state, float duration)
     {
         _tr.DOKill();
         _moving = true;
 
-        _tr.DOMove(state.Position, 0.2f)
+        _tr.DOMove(state.Position, duration)
             .SetEase(Ease.OutSine)
-            .OnComplete(() => _moving = false);
+            .OnComplete(() =>
+            {
+                _moving = false;
+                GameManager.Instance.ReportUndoFinished();
+            });
 
         enabled = state.Enabled;
     }
@@ -74,6 +77,6 @@ public class PushableObject : MonoBehaviour, ISnapshotable
 
     private void Start()
     {
-        _levelManager = LevelManager.Instance;
+        _gameManager = GameManager.Instance;
     }
 }
