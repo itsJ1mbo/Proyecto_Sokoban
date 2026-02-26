@@ -8,6 +8,7 @@ public class LevelManager : MonoBehaviour
 {
     public struct LevelInfo
     {
+        public int Id;
         public List<PushableObject> PushableObjects;
         public List<ISnapshotable> SnapshotableObjects;
         public CinemachineCamera LevelCamera;
@@ -52,6 +53,7 @@ public class LevelManager : MonoBehaviour
 
         LevelInfo info = new LevelInfo()
         {
+            Id = _currentLevelId,
             PushableObjects = _currentLevel.GetBoxesInLevel(),
             SnapshotableObjects = _currentLevel.GetSnapshotables(),
             LevelCamera = _currentLevel.GetLevelCamera()
