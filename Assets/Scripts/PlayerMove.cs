@@ -28,7 +28,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         _moving = true;
         
         _tr.DOMove(_targetPos, _moveDuration)
-            .SetEase(Ease.OutQuad)
+            .SetEase(Ease.OutQuart)
             .OnComplete(() =>
             {
                 _moving = false;
