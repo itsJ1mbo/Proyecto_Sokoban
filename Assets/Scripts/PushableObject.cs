@@ -41,7 +41,7 @@ public class PushableObject : MonoBehaviour, ISnapshotable
     private void Move()
     {
         _tr.DOMove(_targetPos, _duration)
-            .SetEase(Ease.OutQuad)
+            .SetEase(Ease.OutQuart)
             .OnComplete(() =>
             {
                 _moving = false;
