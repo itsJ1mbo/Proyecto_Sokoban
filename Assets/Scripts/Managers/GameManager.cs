@@ -57,22 +57,25 @@ public class GameManager : MonoBehaviour
     private Dictionary<GameObject, PushableObject> _pushableCache = new Dictionary<GameObject, PushableObject>();
     private Stack<List<SnapshotEntry>> _history = new Stack<List<SnapshotEntry>>();
     private List<ISnapshotable> _currentLevelSnapshotables = new List<ISnapshotable>();
+    
     private CinemachineCamera _camera;
+    
     private LevelManager _levelManager;
+    
     private PlayerMove _playerMove;
 
     private int _pendingUndoObjs;
 
     public void NextLevel()
     {
-        _player.GetComponent<PlayerMove>().enabled = false;
-        _levelManager.NextLevel();
+        _playerMove.enabled = false;
+        _levelManager.NextLevel(_player);
     }
 
     public void SetLevelById(int id)
     {
-        _player.GetComponent<PlayerMove>().enabled = false;
-        _levelManager.SetLevelById(id);
+        _playerMove.enabled = false;
+        _levelManager.SetLevelById(id, _player);
     }
 
     public void InitializeLevel(LevelManager.LevelInfo info)
@@ -86,7 +89,7 @@ public class GameManager : MonoBehaviour
         
         _camera = info.LevelCamera;
         
-        _player.GetComponent<PlayerMove>().enabled = true;
+        _playerMove.enabled = true;
     }
 
     public PushableObject GetPushableByObj(GameObject obj)
@@ -103,13 +106,13 @@ public class GameManager : MonoBehaviour
     {
         List<SnapshotEntry> currentTurn = ListPool<SnapshotEntry>.Get();
         
-        foreach (var entity in _currentLevelSnapshotables)
-        {
-            currentTurn.Add(new SnapshotEntry(entity, entity.GetCurrentState()));
-        }
         if (_playerMove)
         {
             currentTurn.Add(new SnapshotEntry(_playerMove, _playerMove.GetCurrentState()));
+        }
+        foreach (var entity in _currentLevelSnapshotables)
+        {
+            currentTurn.Add(new SnapshotEntry(entity, entity.GetCurrentState()));
         }
 
         _history.Push(currentTurn);
@@ -130,7 +133,7 @@ public class GameManager : MonoBehaviour
             _pendingUndoObjs++;
             entry.Entity.RestoreState(entry.State, _undoDuration);
         }
-
+        
         ListPool<SnapshotEntry>.Release(lastTurn);
     }
 
@@ -169,7 +172,6 @@ public class GameManager : MonoBehaviour
         if (!Instance)
         {
             Instance = this;
-            _playerMove = _player.GetComponent<PlayerMove>();
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -181,6 +183,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         _levelManager = LevelManager.Instance;
-        _levelManager.NextLevel();
+        _playerMove = _player.GetComponent<PlayerMove>();
+        
+        _levelManager.NextLevel(_player);
     }
 }

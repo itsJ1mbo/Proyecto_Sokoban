@@ -153,8 +153,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChangeLayout
   _inverterObject: {fileID: 0}
   _finalScale: {x: 30, y: 30, z: 0}
-  _shakeForce: {x: 0, y: 0, z: 1}
+  _shakeForce: {x: 0, y: 0, z: 0.75}
   _vibrato: 10
   _randomness: 90
-  _duration: 0.25
-  _fixed: 1
+  _duration: 0.2
+  _fixed: 0

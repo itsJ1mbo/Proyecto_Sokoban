@@ -17,39 +17,37 @@ public class LevelManager : MonoBehaviour
     public static LevelManager Instance { get; private set; }
 
     [SerializeField] private Levels _levels;
-    [SerializeField] private GameObject _player;
     [SerializeField] private UnityEvent<LevelInfo> _onLevelLoaded;
 
-    private PlayerMove _move;
     private GameObject _currentLevelObj;
     private Level _currentLevel;
     
     private int _currentLevelId = -1;
 
-    public void NextLevel()
+    public void NextLevel(GameObject player)
     {
         if(_currentLevelObj)
             Destroy(_currentLevelObj);
         
         _currentLevelId++;
-        _currentLevelObj = InstantiateLevel();
+        _currentLevelObj = InstantiateLevel(player);
     }
 
-    public void SetLevelById(int id)
+    public void SetLevelById(int id, GameObject player)
     {
         if(_currentLevelObj) 
             Destroy(_currentLevelObj);
         
         _currentLevelId = id;
-        _currentLevelObj = InstantiateLevel();
+        _currentLevelObj = InstantiateLevel(player);
     }
 
-    private GameObject InstantiateLevel()
+    private GameObject InstantiateLevel(GameObject player)
     {
         GameObject levelObj = Instantiate(_levels.GetLevelById(_currentLevelId), Vector3.zero, Quaternion.identity);
         _currentLevel = levelObj.GetComponent<Level>();
         
-        _player.transform.position = _currentLevel.GetPlayerSpawn().position;
+        player.transform.position = _currentLevel.GetPlayerSpawn().position;
 
         LevelInfo info = new LevelInfo()
         {
@@ -75,10 +73,5 @@ public class LevelManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-
-    private void Start()
-    {
-        _move = _player.GetComponent<PlayerMove>();
     }
 }
