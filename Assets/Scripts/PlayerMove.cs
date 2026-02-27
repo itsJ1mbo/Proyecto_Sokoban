@@ -7,7 +7,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private LayerMask _wallMask;
     [SerializeField] private LayerMask _boxMask;
-    
+     
     [Header("Propiedades de la animacion")]
     [Space(7)]
     [SerializeField] private int _squaresPerMove = 1;
@@ -15,6 +15,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     [SerializeField] private float _stepCooldown = 0.2f;
     
     private Transform _tr;
+    private ParticleEmitter _dust;
     private GameManager _gameManager;
     
     private float _lastMove;
@@ -27,6 +28,8 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     {
         _moving = true;
         
+		_dust.Emit();
+
         _tr.DOMove(_targetPos, _moveDuration)
             .SetEase(Ease.OutQuart)
             .OnComplete(() =>
@@ -89,6 +92,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
             {
                 _moving = false;
                 GameManager.Instance.ReportUndoFinished();
+                Debug.Log("MOVE RESTORED");
             });
 
         enabled = state.Enabled;
@@ -97,6 +101,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     private void Awake()
     {
         _tr = transform;
+        _dust = GetComponent<ParticleEmitter>();
         _halfSquares = _squaresPerMove * 0.5f;
     }
 

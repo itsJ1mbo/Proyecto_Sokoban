@@ -18,10 +18,17 @@ public class TutorialManager : MonoBehaviour
     {
         _wasd.DOMoveY(_endPosition, _duration)
             .SetDelay(_delay)
-            .SetEase(Ease.InCirc);
+            .SetEase(Ease.InCirc).OnComplete(() =>
+            {
+                _wasd.GetComponent<ParticleEmitter>().Emit();
+            });
         
         _arrows.DOMoveY(_endPosition, _duration)
             .SetDelay(_delay)
-            .SetEase(Ease.InCirc);
+            .SetEase(Ease.InCirc).
+            OnComplete(() =>
+            {
+                _arrows.GetComponent<ParticleEmitter>().Emit();
+            });
     }
 }
