@@ -81,21 +81,19 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         Enabled = enabled
     };
 
-    public void RestoreState(GameManager.ObjectState state, float duration)
+    public void RestoreState(GameManager.ObjectState state, Sequence seq, float duration)
     {
         _tr.DOKill();
         _moving = true;
 
-        _tr.DOMove(state.Position, duration)
+        seq.Join(_tr.DOMove(state.Position, duration)
             .SetEase(Ease.OutSine)
             .OnComplete(() =>
             {
                 _moving = false;
-                GameManager.Instance.ReportUndoFinished();
-                Debug.Log("MOVE RESTORED");
-            });
-
-        enabled = state.Enabled;
+                enabled = state.Enabled;
+            })
+        );
     }
     
     private void Awake()

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -64,8 +65,6 @@ public class GameManager : MonoBehaviour
     
     private PlayerMove _playerMove;
 
-    private int _pendingUndoObjs;
-
     public void NextLevel()
     {
         _playerMove.enabled = false;
@@ -125,26 +124,21 @@ public class GameManager : MonoBehaviour
         Undoing = true;
         
         List<SnapshotEntry> lastTurn = _history.Pop();
-        
+
+        Sequence undoSequence = DOTween.Sequence();
+
         foreach (var entry in lastTurn)
         {
             if (entry.Entity.GetCurrentState() == entry.State) continue;
             
-            _pendingUndoObjs++;
-            entry.Entity.RestoreState(entry.State, _undoDuration);
+            entry.Entity.RestoreState(entry.State, undoSequence, _undoDuration);
         }
-        
-        ListPool<SnapshotEntry>.Release(lastTurn);
-    }
 
-    public void ReportUndoFinished()
-    {
-        _pendingUndoObjs--;
-
-        if (_pendingUndoObjs > 0) return;
-        
-        Undoing = false;
-        _pendingUndoObjs = 0;
+        undoSequence.OnComplete(() =>
+        {
+            Undoing = false;
+            ListPool<SnapshotEntry>.Release(lastTurn);
+        });
     }
 
     private void ClearSnapshot()

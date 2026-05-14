@@ -1,5 +1,7 @@
-﻿public interface ISnapshotable
+﻿using DG.Tweening;
+
+public interface ISnapshotable
 {
     GameManager.ObjectState GetCurrentState();
-    void RestoreState(GameManager.ObjectState state, float duration);
+    void RestoreState(GameManager.ObjectState state, Sequence seq, float duration);
 }

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class Killer : MonoBehaviour, ISnapshotable
@@ -19,13 +20,11 @@ public class Killer : MonoBehaviour, ISnapshotable
         Enabled = !_objectKilled || _objectKilled.activeInHierarchy
     };
 
-    public void RestoreState(GameManager.ObjectState state, float duration)
+    public void RestoreState(GameManager.ObjectState state, Sequence seq, float duration)
     {
         if (_objectKilled)
         {
             _objectKilled.SetActive(state.Enabled);
         }
-        
-        GameManager.Instance.ReportUndoFinished();
     }
 }

@@ -37,21 +37,20 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
         Enabled = enabled
     };
 
-    public void RestoreState(GameManager.ObjectState state, float duration)
+    public void RestoreState(GameManager.ObjectState state, Sequence seq, float duration)
     {
         _isScalingOut = !_isScalingOut;
         
         _inverterObject.localScale = state.Scale;
         enabled = state.Enabled;
         
-        _gameManager.GetCamera().transform.DOShakeRotation(duration, _shakeForce, _vibrato, _randomness, false)
+        seq.Join(_gameManager.GetCamera().transform.DOShakeRotation(duration, _shakeForce, _vibrato, _randomness, false)
             .OnComplete(() =>
             {
                 if (_fixed && _playerMove)
                     _playerMove.enabled = true;
-            
-                _gameManager.ReportUndoFinished();
-            });
+            })
+        );
     }
     
     private void OnTriggerEnter2D(Collider2D other)
