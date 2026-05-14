@@ -15,12 +15,12 @@ public class Killer : MonoBehaviour, ISnapshotable
         _objectKilled.SetActive(false);
     }
     
-    public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
+    public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState 
     {
         Enabled = !_objectKilled || _objectKilled.activeInHierarchy
     };
 
-    public void RestoreState(GameManager.ObjectState state, Sequence seq, float duration)
+    public void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration)
     {
         if (_objectKilled)
         {

@@ -60,7 +60,7 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
             }
         }
         
-        GameManager.Instance.SaveSnapshot();
+        UndoManager.Instance.SaveSnapshot(this);
         
         Move();
     }
@@ -75,13 +75,13 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         return Vector3.zero;
     }
     
-    public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
+    public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState 
     {
         Position = transform.position,
         Enabled = enabled
     };
 
-    public void RestoreState(GameManager.ObjectState state, Sequence seq, float duration)
+    public void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration)
     {
         _tr.DOKill();
         _moving = true;
@@ -110,11 +110,11 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
 
     private void Update()
     {
-        if (_moving) return;
-        
+        if (_moving || _gameManager.Undoing) return;
+
         Vector2 input = _moveAction.action.ReadValue<Vector2>();
         
-        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero && !_gameManager.Undoing)
+        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero)
         {
             ProcessInput(input);
         }

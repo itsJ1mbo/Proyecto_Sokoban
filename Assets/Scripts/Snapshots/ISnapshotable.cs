@@ -2,6 +2,6 @@
 
 public interface ISnapshotable
 {
-    GameManager.ObjectState GetCurrentState();
-    void RestoreState(GameManager.ObjectState state, Sequence seq, float duration);
+    UndoManager.ObjectState GetCurrentState();
+    void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration);
 }

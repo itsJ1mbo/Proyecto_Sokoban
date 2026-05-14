@@ -48,13 +48,13 @@ public class PushableObject : MonoBehaviour, ISnapshotable
             });
     }
     
-    public GameManager.ObjectState GetCurrentState() => new GameManager.ObjectState 
+    public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState 
     {
         Position = transform.position,
         Enabled = enabled
     };
 
-    public void RestoreState(GameManager.ObjectState state, Sequence seq, float duration)
+    public void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration)
     {
         _tr.DOKill();
         _moving = true;

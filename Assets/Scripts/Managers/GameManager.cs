@@ -8,62 +8,18 @@ using UnityEngine.Pool;
 
 public class GameManager : MonoBehaviour
 {
-    #region structs
-    public struct ObjectState : IEquatable<ObjectState>
-    {
-        public Vector3 Position;
-        public Vector3 Scale;
-        public bool Enabled;
-
-        public bool Equals(ObjectState other)
-        {
-            return Position == other.Position && 
-                   Scale == other.Scale && 
-                   Enabled == other.Enabled;
-        }
-
-        public static bool operator ==(ObjectState left, ObjectState right)
-        {
-            return left.Equals(right);
-        }
-
-        public static bool operator !=(ObjectState left, ObjectState right)
-        {
-            return !left.Equals(right);
-        }
-
-        public override bool Equals(object obj) => obj is ObjectState other && Equals(other);
-        public override int GetHashCode() => HashCode.Combine(Position, Scale, Enabled);
-    }
-    
-    private struct SnapshotEntry
-    {
-        public ISnapshotable Entity;
-        public ObjectState State;
-
-        public SnapshotEntry(ISnapshotable entity, ObjectState state)
-        {
-            Entity = entity;
-            State = state;
-        }
-    }
-    #endregion
-    
     public static GameManager Instance { get; private set; }
     public bool Undoing { get; private set; }
 
     [SerializeField] private GameObject _player;
-    [SerializeField] private float _undoDuration;
     
     private Dictionary<GameObject, PushableObject> _pushableCache = new Dictionary<GameObject, PushableObject>();
-    private Stack<List<SnapshotEntry>> _history = new Stack<List<SnapshotEntry>>();
-    private List<ISnapshotable> _currentLevelSnapshotables = new List<ISnapshotable>();
     
     private CinemachineCamera _camera;
-    
-    private LevelManager _levelManager;
-    
     private PlayerMove _playerMove;
+
+    private LevelManager _levelManager;
+    private UndoManager _undoManager;
 
     public void NextLevel()
     {
@@ -79,16 +35,19 @@ public class GameManager : MonoBehaviour
 
     public void InitializeLevel(LevelManager.LevelInfo info)
     {
-        ClearSnapshot();
-        
         RefreshCache(info.PushableObjects);
-        
-        _currentLevelSnapshotables.Clear();
-        _currentLevelSnapshotables = info.SnapshotableObjects;
         
         _camera = info.LevelCamera;
         
         _playerMove.enabled = true;
+    }
+
+    public void RequestUndo(InputAction.CallbackContext context)
+    {
+        if (Undoing || !context.performed) return;
+
+        Undoing = true;
+        _undoManager.Undo(() => Undoing = false);
     }
 
     public PushableObject GetPushableByObj(GameObject obj)
@@ -99,56 +58,6 @@ public class GameManager : MonoBehaviour
     public CinemachineCamera GetCamera()
     {
         return _camera;
-    }
-
-    public void SaveSnapshot()
-    {
-        List<SnapshotEntry> currentTurn = ListPool<SnapshotEntry>.Get();
-        
-        if (_playerMove)
-        {
-            currentTurn.Add(new SnapshotEntry(_playerMove, _playerMove.GetCurrentState()));
-        }
-        foreach (var entity in _currentLevelSnapshotables)
-        {
-            currentTurn.Add(new SnapshotEntry(entity, entity.GetCurrentState()));
-        }
-
-        _history.Push(currentTurn);
-    }
-
-    public void Undo(InputAction.CallbackContext context)
-    {
-        if (_history.Count == 0 || !context.performed || Undoing) return;
-        
-        Undoing = true;
-        
-        List<SnapshotEntry> lastTurn = _history.Pop();
-
-        Sequence undoSequence = DOTween.Sequence();
-
-        foreach (var entry in lastTurn)
-        {
-            if (entry.Entity.GetCurrentState() == entry.State) continue;
-            
-            entry.Entity.RestoreState(entry.State, undoSequence, _undoDuration);
-        }
-
-        undoSequence.OnComplete(() =>
-        {
-            Undoing = false;
-            ListPool<SnapshotEntry>.Release(lastTurn);
-        });
-    }
-
-    private void ClearSnapshot()
-    {
-        foreach (var list in _history)
-        {
-            ListPool<SnapshotEntry>.Release(list);
-        }
-
-        _history.Clear();
     }
     
     private void RefreshCache(List<PushableObject> boxesInLevel)
@@ -177,6 +86,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         _levelManager = LevelManager.Instance;
+        _undoManager = UndoManager.Instance;
+
         _playerMove = _player.GetComponent<PlayerMove>();
         
         _levelManager.NextLevel(_player);
