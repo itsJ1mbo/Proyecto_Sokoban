@@ -169,7 +169,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_10
+      name: Player_Idle_1
       rect:
         serializedVersion: 2
         x: 0
@@ -191,7 +191,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_11
+      name: Player_Idle_2
       rect:
         serializedVersion: 2
         x: 16
@@ -213,7 +213,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_12
+      name: Player_Roll_2
       rect:
         serializedVersion: 2
         x: 16
@@ -235,7 +235,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_13
+      name: Player_Roll_3
       rect:
         serializedVersion: 2
         x: 32
@@ -257,7 +257,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_14
+      name: Player_Move_3
       rect:
         serializedVersion: 2
         x: 32
@@ -279,7 +279,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_15
+      name: Player_Move_2
       rect:
         serializedVersion: 2
         x: 16
@@ -301,7 +301,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_16
+      name: Player_Roll_1
       rect:
         serializedVersion: 2
         x: 0
@@ -323,7 +323,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_17
+      name: Player_Move_7
       rect:
         serializedVersion: 2
         x: 32
@@ -345,7 +345,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_18
+      name: Player_Move_6
       rect:
         serializedVersion: 2
         x: 16
@@ -367,7 +367,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_19
+      name: Player_Move_8
       rect:
         serializedVersion: 2
         x: 48
@@ -389,7 +389,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_20
+      name: Player_Move_5
       rect:
         serializedVersion: 2
         x: 0
@@ -411,7 +411,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_21
+      name: Player_Move_1
       rect:
         serializedVersion: 2
         x: 0
@@ -433,7 +433,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_22
+      name: Player_Idle_3
       rect:
         serializedVersion: 2
         x: 32
@@ -455,7 +455,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_23
+      name: Player_Move_4
       rect:
         serializedVersion: 2
         x: 48
@@ -477,7 +477,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_26
+      name: Player_Idle_4
       rect:
         serializedVersion: 2
         x: 48
@@ -499,7 +499,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_27
+      name: Player_Roll_4
       rect:
         serializedVersion: 2
         x: 48
@@ -521,7 +521,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_28
+      name: Player_Dmg_3
       rect:
         serializedVersion: 2
         x: 0
@@ -543,7 +543,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_29
+      name: Player_Dmg_2
       rect:
         serializedVersion: 2
         x: 16
@@ -565,7 +565,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_30
+      name: Player_Dmg_1
       rect:
         serializedVersion: 2
         x: 32
@@ -587,7 +587,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_31
+      name: Player_Empty
       rect:
         serializedVersion: 2
         x: 48
@@ -609,7 +609,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_32
+      name: Player_Dmg_4
       rect:
         serializedVersion: 2
         x: 0
@@ -631,7 +631,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_33
+      name: Player_Dmg_5
       rect:
         serializedVersion: 2
         x: 16
@@ -653,7 +653,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_34
+      name: Player_Dmg_6
       rect:
         serializedVersion: 2
         x: 32
@@ -675,7 +675,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_35
+      name: Player_Dmg_7
       rect:
         serializedVersion: 2
         x: 48
@@ -697,7 +697,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_36
+      name: Player_Sleep_1
       rect:
         serializedVersion: 2
         x: 0
@@ -719,7 +719,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_37
+      name: Player_Sleep_2
       rect:
         serializedVersion: 2
         x: 16
@@ -741,7 +741,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_38
+      name: Player_Sleep_3
       rect:
         serializedVersion: 2
         x: 32
@@ -763,7 +763,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_39
+      name: Player_Sleep_4
       rect:
         serializedVersion: 2
         x: 48
@@ -800,44 +800,44 @@ TextureImporter:
     nameFileIdTable:
       JumpPack_CharacterSpriteSheet1_0: -5850620804784425286
       JumpPack_CharacterSpriteSheet1_1: -4252423772939106190
-      JumpPack_CharacterSpriteSheet1_10: -5774870949974214949
-      JumpPack_CharacterSpriteSheet1_11: -2391955438211557935
-      JumpPack_CharacterSpriteSheet1_12: 1931426838777717995
-      JumpPack_CharacterSpriteSheet1_13: -6020752656657063623
-      JumpPack_CharacterSpriteSheet1_14: -1649584352388035222
-      JumpPack_CharacterSpriteSheet1_15: 3496231573253693554
-      JumpPack_CharacterSpriteSheet1_16: 5645707536355282456
-      JumpPack_CharacterSpriteSheet1_17: 1381180940406512821
-      JumpPack_CharacterSpriteSheet1_18: 6042134307780446179
-      JumpPack_CharacterSpriteSheet1_19: 4568017487619730846
       JumpPack_CharacterSpriteSheet1_2: 6203306082497550129
-      JumpPack_CharacterSpriteSheet1_20: -3639499147338786079
-      JumpPack_CharacterSpriteSheet1_21: 1045667256801859260
-      JumpPack_CharacterSpriteSheet1_22: -6400161116409787941
-      JumpPack_CharacterSpriteSheet1_23: -4917576388494251620
       JumpPack_CharacterSpriteSheet1_24: -1418630967
       JumpPack_CharacterSpriteSheet1_25: -1645406280
-      JumpPack_CharacterSpriteSheet1_26: -1359278607
-      JumpPack_CharacterSpriteSheet1_27: -1010410000
-      JumpPack_CharacterSpriteSheet1_28: -2020777043
-      JumpPack_CharacterSpriteSheet1_29: 817477123
       JumpPack_CharacterSpriteSheet1_3: -5086764904584177249
-      JumpPack_CharacterSpriteSheet1_30: 619206101
-      JumpPack_CharacterSpriteSheet1_31: 1643436231
-      JumpPack_CharacterSpriteSheet1_32: 2080996338
-      JumpPack_CharacterSpriteSheet1_33: -202523394
-      JumpPack_CharacterSpriteSheet1_34: -1999778131
-      JumpPack_CharacterSpriteSheet1_35: -1517021266
-      JumpPack_CharacterSpriteSheet1_36: -1994018363
-      JumpPack_CharacterSpriteSheet1_37: 1673686109
-      JumpPack_CharacterSpriteSheet1_38: 232430359
-      JumpPack_CharacterSpriteSheet1_39: -1749782970
       JumpPack_CharacterSpriteSheet1_4: 3528384294613378280
       JumpPack_CharacterSpriteSheet1_5: -7925482273402191455
       JumpPack_CharacterSpriteSheet1_6: -5053562912371675107
       JumpPack_CharacterSpriteSheet1_7: 2089502730801515101
       JumpPack_CharacterSpriteSheet1_8: -2534499563973019817
       JumpPack_CharacterSpriteSheet1_9: 3377982087736194287
+      Player_Dmg_1: 619206101
+      Player_Dmg_2: 817477123
+      Player_Dmg_3: -2020777043
+      Player_Dmg_4: 2080996338
+      Player_Dmg_5: -202523394
+      Player_Dmg_6: -1999778131
+      Player_Dmg_7: -1517021266
+      Player_Empty: 1643436231
+      Player_Idle_1: -5774870949974214949
+      Player_Idle_2: -2391955438211557935
+      Player_Idle_3: -6400161116409787941
+      Player_Idle_4: -1359278607
+      Player_Move_1: 1045667256801859260
+      Player_Move_2: 3496231573253693554
+      Player_Move_3: -1649584352388035222
+      Player_Move_4: -4917576388494251620
+      Player_Move_5: -3639499147338786079
+      Player_Move_6: 6042134307780446179
+      Player_Move_7: 1381180940406512821
+      Player_Move_8: 4568017487619730846
+      Player_Roll_1: 5645707536355282456
+      Player_Roll_2: 1931426838777717995
+      Player_Roll_3: -6020752656657063623
+      Player_Roll_4: -1010410000
+      Player_Sleep_1: -1994018363
+      Player_Sleep_2: 1673686109
+      Player_Sleep_3: 232430359
+      Player_Sleep_4: -1749782970
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
