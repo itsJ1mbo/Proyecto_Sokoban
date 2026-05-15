@@ -101,4 +101,11 @@ public class PlayerMove : MonoBehaviour
     {
         _gameManager = GameManager.Instance;
     }
+
+    private void OnDisable()
+    {
+        _tr.DOKill();
+
+        _moving = false;
+    }
 }

@@ -8,10 +8,16 @@ public class AnimationController : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
 
     private int _movingParam;
+    private int _deathParam;
 
-    public void SetAnim(bool b)
+    public void Move(bool b)
     {
         _animator.SetBool(_movingParam, b);
+    }
+
+    public void Die(bool b)
+    {
+        _animator.SetBool(_deathParam, b);
     }
 
     public void SetDirection(Vector2 dir)
@@ -29,5 +35,6 @@ public class AnimationController : MonoBehaviour
         _animator = GetComponent<Animator>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _movingParam = Animator.StringToHash("moving");
+        _deathParam = Animator.StringToHash("death");   
     }
 }

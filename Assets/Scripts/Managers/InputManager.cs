@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
+    public static InputManager Instance { get; private set; }
+
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private GameObject _player;
 
@@ -14,10 +16,10 @@ public class InputManager : MonoBehaviour
 
     private void ProcessInput(Vector2 input)
     {
-        if (_playerMove.RequestMove(input, () => {_anim.SetAnim(false);}))
+        if (_playerMove.RequestMove(input, () => {_anim.Move(false);}))
         {
             UndoManager.Instance.SaveSnapshot(_playerState);
-            _anim.SetAnim(true);
+            _anim.Move(true);
             _anim.SetDirection(input);
             _dust.Emit(input);
         }
@@ -30,6 +32,19 @@ public class InputManager : MonoBehaviour
         if (input != Vector2.zero)
         {
             ProcessInput(input);
+        }
+    }
+
+    private void Awake()
+    {
+        if (!Instance)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 

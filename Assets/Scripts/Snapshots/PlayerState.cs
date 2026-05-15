@@ -8,6 +8,16 @@ public class PlayerState : MonoBehaviour, ISnapshotable
     private SpriteRenderer _spriteRenderer;
     private Transform _transform;
 
+    public void Kill()
+    {
+        GameManager.Instance.OnStateChange(GameManager.GameState.Dead);
+    }
+
+    public void Revive()
+    {
+        GameManager.Instance.OnStateChange(GameManager.GameState.Alive);
+    }
+
     public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState
     {
         Position = _transform.position,
