@@ -42,6 +42,48 @@ MonoBehaviour:
       restoreCamera: 1
       offset: {x: 0, y: 0, z: 0, w: 0}
       cameraFieldOfView: 60
+--- !u!114 &-3163034044599095938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b3d386ba5cd94485973aee1479b272e, type: 3}
+  m_Name: PlayerXRay
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.RenderObjects
+  m_Active: 1
+  settings:
+    passTag: PlayerXRay
+    Event: 500
+    filterSettings:
+      RenderQueueType: 1
+      LayerMask:
+        serializedVersion: 2
+        m_Bits: 8
+      PassNames: []
+    overrideMaterial: {fileID: 0}
+    overrideMaterialPassIndex: 0
+    overrideShader: {fileID: 4800000, guid: 39f26733d5dbb0444b2622c587327758, type: 3}
+    overrideShaderPassIndex: 0
+    overrideMode: 2
+    overrideDepthState: 0
+    depthCompareFunction: 4
+    enableWrite: 1
+    stencilSettings:
+      overrideStencilState: 0
+      stencilReference: 0
+      stencilCompareFunction: 8
+      passOperation: 0
+      failOperation: 0
+      zFailOperation: 0
+    cameraSettings:
+      overrideCamera: 0
+      restoreCamera: 1
+      offset: {x: 0, y: 0, z: 0, w: 0}
+      cameraFieldOfView: 60
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,7 +111,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 1709816805973172100}
   - {fileID: -3484262145523518582}
-  m_RendererFeatureMap: 841f0677537dba178af3baff096aa5cf
+  - {fileID: -3163034044599095938}
+  m_RendererFeatureMap: 841f0677537dba178af3baff096aa5cf7e2d347f4ba51ad4
   m_UseNativeRenderPass: 0
   m_LayerMask:
     serializedVersion: 2
@@ -120,14 +163,14 @@ MonoBehaviour:
       RenderQueueType: 1
       LayerMask:
         serializedVersion: 2
-        m_Bits: 639
+        m_Bits: 631
       PassNames: []
     overrideMaterial: {fileID: 2100000, guid: 031cc3d5559c4434fa9cfd5747549e07, type: 2}
     overrideMaterialPassIndex: 0
     overrideShader: {fileID: 4800000, guid: 39f26733d5dbb0444b2622c587327758, type: 3}
     overrideShaderPassIndex: 0
     overrideMode: 2
-    overrideDepthState: 1
+    overrideDepthState: 0
     depthCompareFunction: 5
     enableWrite: 0
     stencilSettings:
