@@ -124,9 +124,9 @@ MonoBehaviour:
       PassNames: []
     overrideMaterial: {fileID: 2100000, guid: 031cc3d5559c4434fa9cfd5747549e07, type: 2}
     overrideMaterialPassIndex: 0
-    overrideShader: {fileID: 0}
+    overrideShader: {fileID: 4800000, guid: 39f26733d5dbb0444b2622c587327758, type: 3}
     overrideShaderPassIndex: 0
-    overrideMode: 1
+    overrideMode: 2
     overrideDepthState: 1
     depthCompareFunction: 5
     enableWrite: 0

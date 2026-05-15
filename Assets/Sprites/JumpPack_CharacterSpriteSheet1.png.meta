@@ -169,231 +169,11 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 192
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab6705f306b6ecea0800000000000000
-      internalID: -5850620804784425286
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 208
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 278c98bdb1b5cf4c0800000000000000
-      internalID: -4252423772939106190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_2
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 176
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1375948f302961650800000000000000
-      internalID: 6203306082497550129
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_3
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 208
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f991656254e2869b0800000000000000
-      internalID: -5086764904584177249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_4
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 208
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8e46f7f52d657f030800000000000000
-      internalID: 3528384294613378280
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_5
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 176
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1a105340dd7030290800000000000000
-      internalID: -7925482273402191455
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_6
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 208
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d107ffd5e432ed9b0800000000000000
-      internalID: -5053562912371675107
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_7
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 192
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d5a02aab9a76ffc10800000000000000
-      internalID: 2089502730801515101
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_8
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 176
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 757710e2316a3dcd0800000000000000
-      internalID: -2534499563973019817
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_9
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 176
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe4f52dbfc001ee20800000000000000
-      internalID: 3377982087736194287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: JumpPack_CharacterSpriteSheet1_10
       rect:
         serializedVersion: 2
         x: 0
-        y: 160
+        y: 96
         width: 16
         height: 16
       alignment: 0
@@ -415,7 +195,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 16
-        y: 160
+        y: 96
         width: 16
         height: 16
       alignment: 0
@@ -436,8 +216,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_12
       rect:
         serializedVersion: 2
-        x: 32
-        y: 160
+        x: 16
+        y: 48
         width: 16
         height: 16
       alignment: 0
@@ -458,8 +238,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_13
       rect:
         serializedVersion: 2
-        x: 48
-        y: 160
+        x: 32
+        y: 48
         width: 16
         height: 16
       alignment: 0
@@ -480,8 +260,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_14
       rect:
         serializedVersion: 2
-        x: 0
-        y: 112
+        x: 32
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -502,8 +282,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_15
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
+        x: 16
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -525,7 +305,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 144
+        y: 48
         width: 16
         height: 16
       alignment: 0
@@ -546,8 +326,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_17
       rect:
         serializedVersion: 2
-        x: 16
-        y: 112
+        x: 32
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -569,7 +349,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 16
-        y: 128
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -590,8 +370,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_19
       rect:
         serializedVersion: 2
-        x: 32
-        y: 128
+        x: 48
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -612,8 +392,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_20
       rect:
         serializedVersion: 2
-        x: 48
-        y: 112
+        x: 0
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -634,8 +414,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_21
       rect:
         serializedVersion: 2
-        x: 48
-        y: 128
+        x: 0
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -656,8 +436,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_22
       rect:
         serializedVersion: 2
-        x: 16
-        y: 144
+        x: 32
+        y: 96
         width: 16
         height: 16
       alignment: 0
@@ -678,8 +458,8 @@ TextureImporter:
       name: JumpPack_CharacterSpriteSheet1_23
       rect:
         serializedVersion: 2
-        x: 32
-        y: 112
+        x: 48
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -697,55 +477,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_24
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 192
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f1e1d0a154e62548b09fd4e27c688e5
-      internalID: -1418630967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: JumpPack_CharacterSpriteSheet1_25
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 192
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4b744ba4e32d4f94e8cbd9d749eed0e6
-      internalID: -1645406280
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: JumpPack_CharacterSpriteSheet1_26
       rect:
         serializedVersion: 2
-        x: 32
-        y: 144
+        x: 48
+        y: 96
         width: 16
         height: 16
       alignment: 0
@@ -758,6 +494,292 @@ TextureImporter:
       bones: []
       spriteID: 3c893343397d5b443b4a8971a998449b
       internalID: -1359278607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_27
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7b4247d72d8ec04baacfb7622e49bd4
+      internalID: -1010410000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e68307e7659737347b35766d62458059
+      internalID: -2020777043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_29
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35090f6d48090ea49bc195555d2b18da
+      internalID: 817477123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_30
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ae698c5a1892644a6d583539c9d265
+      internalID: 619206101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_31
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 377590c82ea046444bb9aaf6607273d6
+      internalID: 1643436231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e5ec2ef698e7f4b95257df85a792c9
+      internalID: 2080996338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_33
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4105ec57b965cdb429677f783763d779
+      internalID: -202523394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_34
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35493bf039207024dbde4d73874298a2
+      internalID: -1999778131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_35
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f574c3f0f35ac9e48927941aa324b38b
+      internalID: -1517021266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 114170107bdaea4489eed61b7f1d41de
+      internalID: -1994018363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_37
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a8b7b6483e0aa1408f9981250d60b79
+      internalID: 1673686109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_38
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd6b92fd501200e4a819822f95192451
+      internalID: 232430359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JumpPack_CharacterSpriteSheet1_39
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daf180b6b8ccd8a48aa3bf3ac8bd1e5d
+      internalID: -1749782970
       vertices: []
       indices: 
       edges: []
@@ -797,7 +819,19 @@ TextureImporter:
       JumpPack_CharacterSpriteSheet1_25: -1645406280
       JumpPack_CharacterSpriteSheet1_26: -1359278607
       JumpPack_CharacterSpriteSheet1_27: -1010410000
+      JumpPack_CharacterSpriteSheet1_28: -2020777043
+      JumpPack_CharacterSpriteSheet1_29: 817477123
       JumpPack_CharacterSpriteSheet1_3: -5086764904584177249
+      JumpPack_CharacterSpriteSheet1_30: 619206101
+      JumpPack_CharacterSpriteSheet1_31: 1643436231
+      JumpPack_CharacterSpriteSheet1_32: 2080996338
+      JumpPack_CharacterSpriteSheet1_33: -202523394
+      JumpPack_CharacterSpriteSheet1_34: -1999778131
+      JumpPack_CharacterSpriteSheet1_35: -1517021266
+      JumpPack_CharacterSpriteSheet1_36: -1994018363
+      JumpPack_CharacterSpriteSheet1_37: 1673686109
+      JumpPack_CharacterSpriteSheet1_38: 232430359
+      JumpPack_CharacterSpriteSheet1_39: -1749782970
       JumpPack_CharacterSpriteSheet1_4: 3528384294613378280
       JumpPack_CharacterSpriteSheet1_5: -7925482273402191455
       JumpPack_CharacterSpriteSheet1_6: -5053562912371675107
