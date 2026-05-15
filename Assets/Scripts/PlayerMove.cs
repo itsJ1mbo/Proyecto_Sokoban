@@ -1,13 +1,14 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 
-public class PlayerMove : MonoBehaviour, ISnapshotable
+public class PlayerMove : MonoBehaviour
 {
-    [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private LayerMask _wallMask;
     [SerializeField] private LayerMask _boxMask;
-     
+
     [Header("Propiedades de la animacion")]
     [Space(7)]
     [SerializeField] private int _squaresPerMove = 1;
@@ -15,7 +16,6 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     [SerializeField] private float _stepCooldown = 0.2f;
     
     private Transform _tr;
-    private ParticleEmitter _dust;
     private GameManager _gameManager;
     
     private float _lastMove;
@@ -24,30 +24,17 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     private float _halfSquares;
     private bool _moving;
 
-    private void Move()
+    public bool RequestMove(Vector2 input, Action onFinish)
     {
-        _moving = true;
-        
-		_dust.Emit();
+        if (_gameManager.Undoing || _moving || !(Time.time - _lastMove >= _stepCooldown)) return false;
 
-        _tr.DOMove(_targetPos, _moveDuration)
-            .SetEase(Ease.OutQuart)
-            .OnComplete(() =>
-            {
-                _moving = false;
-                _lastMove = Time.time;
-            });
-    }
-
-    private void ProcessInput(Vector2 input)
-    {
         _dir = GetDirection(input).normalized;
         _targetPos = _tr.position + _dir * _squaresPerMove;
-        
+
         if (Physics2D.Raycast(_tr.position, _dir, _halfSquares, _wallMask))
         {
             _moving = false;
-            return;
+            return false;
         }
 
         RaycastHit2D hit = Physics2D.Raycast(_tr.position, _dir, _halfSquares, _boxMask);
@@ -56,13 +43,27 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
             if (!_gameManager.GetPushableByObj(hit.collider.gameObject).Push(_dir, _squaresPerMove, _targetPos, _moveDuration))
             {
                 _moving = false;
-                return;
+                return false;
             }
         }
-        
-        UndoManager.Instance.SaveSnapshot(this);
-        
-        Move();
+
+        Move(onFinish);
+
+        return true;
+    }
+
+    private void Move(Action onFinish)
+    {
+        _moving = true;
+
+        _tr.DOMove(_targetPos, _moveDuration)
+            .SetEase(Ease.OutQuart)
+            .OnComplete(() =>
+            {
+                _moving = false;
+                _lastMove = Time.time;
+                onFinish?.Invoke();
+            });
     }
 
     private static Vector3 GetDirection(Vector2 input)
@@ -74,12 +75,6 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
         
         return Vector3.zero;
     }
-    
-    public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState 
-    {
-        Position = transform.position,
-        Enabled = enabled
-    };
 
     public void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration)
     {
@@ -99,24 +94,11 @@ public class PlayerMove : MonoBehaviour, ISnapshotable
     private void Awake()
     {
         _tr = transform;
-        _dust = GetComponent<ParticleEmitter>();
         _halfSquares = _squaresPerMove * 0.5f;
     }
 
     private void Start()
     {
         _gameManager = GameManager.Instance;
-    }
-
-    private void Update()
-    {
-        if (_moving || _gameManager.Undoing) return;
-
-        Vector2 input = _moveAction.action.ReadValue<Vector2>();
-        
-        if (Time.time - _lastMove >= _stepCooldown && input != Vector2.zero)
-        {
-            ProcessInput(input);
-        }
     }
 }

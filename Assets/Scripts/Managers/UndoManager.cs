@@ -13,6 +13,7 @@ public class UndoManager : MonoBehaviour
         public Vector3 Position;
         public Vector3 Scale;
         public bool Enabled;
+        public bool Flipped;
 
         public bool Equals(ObjectState other)
         {
@@ -55,13 +56,13 @@ public class UndoManager : MonoBehaviour
     private Stack<List<SnapshotEntry>> _history = new Stack<List<SnapshotEntry>>();
     private List<ISnapshotable> _currentLevelSnapshotables = new List<ISnapshotable>();
 
-    public void SaveSnapshot(PlayerMove playerMove)
+    public void SaveSnapshot(PlayerState playerState)
     {
         List<SnapshotEntry> currentTurn = ListPool<SnapshotEntry>.Get();
 
-        if (playerMove)
+        if (playerState)
         {
-            currentTurn.Add(new SnapshotEntry(playerMove, playerMove.GetCurrentState()));
+            currentTurn.Add(new SnapshotEntry(playerState, playerState.GetCurrentState()));
         }
         foreach (var entity in _currentLevelSnapshotables)
         {

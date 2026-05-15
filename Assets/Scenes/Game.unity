@@ -516,6 +516,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2001727616}
   - component: {fileID: 2001727615}
+  - component: {fileID: 2001727617}
   m_Layer: 0
   m_Name: InputManager
   m_TagString: Untagged
@@ -656,6 +657,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2001727617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001727614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74974d1d862302449a6630cc9bf927d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputManager
+  _moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _player: {fileID: 1514990891}
 --- !u!1001 &1867473288699450983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -729,6 +744,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5617724707998353903, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
+      propertyPath: ShapeModule.alignToDirection
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7162464443998557388, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
