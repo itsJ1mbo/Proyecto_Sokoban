@@ -64,6 +64,8 @@ public class GameManager : MonoBehaviour
     {
         if (Undoing || !context.performed) return;
 
+        _inputManager.GotInput();
+
         Undoing = true;
         _undoManager.Undo(() =>
         {
