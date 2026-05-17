@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
     public void NextLevel()
     {
         _playerMove.enabled = false;
-        _player.GetComponent<AnimationController>().Move(false);
+        _player.GetComponentInChildren<AnimationController>().Move(false);
         _levelManager.NextLevel(_player);
     }
 

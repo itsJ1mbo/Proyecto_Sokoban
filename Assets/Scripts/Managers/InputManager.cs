@@ -13,7 +13,6 @@ public class InputManager : MonoBehaviour
     private AnimationController _anim;
     private ParticleEmitter _dust;
     private PlayerMove _playerMove;
-    private PlayerState _playerState;
     private float _time;
 
     public void GotInput()
@@ -28,7 +27,7 @@ public class InputManager : MonoBehaviour
 
         if (_playerMove.RequestMove(input, () => {_anim.Move(false);}))
         {
-            UndoManager.Instance.SaveSnapshot(_playerState);
+            UndoManager.Instance.SaveSnapshot(_player);
             _anim.Move(true);
             _anim.SetDirection(input);
             _dust.Emit(input);
@@ -69,8 +68,7 @@ public class InputManager : MonoBehaviour
     private void Start()
     {
         _playerMove = _player.GetComponent<PlayerMove>();
-        _anim = _player.GetComponent<AnimationController>();
-        _dust = _player.GetComponent<ParticleEmitter>();
-        _playerState = _player.GetComponent<PlayerState>();
+        _anim = _player.GetComponentInChildren<AnimationController>();
+        _dust = _player.GetComponentInChildren<ParticleEmitter>();
     }
 }

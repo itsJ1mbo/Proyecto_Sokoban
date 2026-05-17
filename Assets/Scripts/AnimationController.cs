@@ -1,7 +1,8 @@
+using DG.Tweening;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
-public class AnimationController : MonoBehaviour
+public class AnimationController : MonoBehaviour, ISnapshotable
 {
     private Animator _animator;
     private SpriteRenderer _spriteRenderer;
@@ -42,5 +43,15 @@ public class AnimationController : MonoBehaviour
         _movingParam = Animator.StringToHash("moving");
         _deathParam = Animator.StringToHash("death");
         _sleepParam = Animator.StringToHash("skeeping");
+    }
+
+    public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState
+    {
+        Flipped = _spriteRenderer.flipX
+    };
+
+    public void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration)
+    {
+        _spriteRenderer.flipX = state.Flipped;
     }
 }

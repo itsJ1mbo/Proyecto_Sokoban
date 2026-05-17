@@ -8,7 +8,7 @@ public class Level : MonoBehaviour
     [SerializeField] private Transform _playerSpawn;
     [SerializeField] private List<PushableObject> _boxesInLevel;
     [SerializeField] private CinemachineCamera _levelCamera;
-    
+
     private List<ISnapshotable> _snapshotables = new List<ISnapshotable>();
 
     public CinemachineCamera GetLevelCamera()

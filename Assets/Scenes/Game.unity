@@ -671,6 +671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
   _moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _player: {fileID: 1514990891}
+  _playerSprite: {fileID: 7807543842906143860}
   _noInputTime: 30
 --- !u!1001 &1867473288699450983
 PrefabInstance:
@@ -684,6 +685,10 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 1514990891}
+    - target: {fileID: 2161859676248306911, guid: bff4dcf8c9f35ff47a15ba5e483c6735, type: 3}
+      propertyPath: _playerSprite
+      value: 
+      objectReference: {fileID: 7807543842906143860}
     - target: {fileID: 2161859676248306911, guid: bff4dcf8c9f35ff47a15ba5e483c6735, type: 3}
       propertyPath: _undoDuration
       value: 0.2
@@ -794,6 +799,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
+--- !u!1 &7807543842906143860 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 111189336395731117, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
+  m_PrefabInstance: {fileID: 4729894375138525414}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

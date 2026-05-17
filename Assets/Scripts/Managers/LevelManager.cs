@@ -27,7 +27,9 @@ public class LevelManager : MonoBehaviour
     public void NextLevel(GameObject player)
     {
         if(_currentLevelObj)
+        {
             Destroy(_currentLevelObj);
+        }
         
         _currentLevelId++;
         _currentLevelObj = InstantiateLevel(player);

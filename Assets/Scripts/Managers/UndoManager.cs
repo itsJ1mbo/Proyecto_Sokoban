@@ -55,13 +55,17 @@ public class UndoManager : MonoBehaviour
     private Stack<List<SnapshotEntry>> _history = new Stack<List<SnapshotEntry>>();
     private List<ISnapshotable> _currentLevelSnapshotables = new List<ISnapshotable>();
 
-    public void SaveSnapshot(PlayerState playerState)
+    public void SaveSnapshot(GameObject player)
     {
         List<SnapshotEntry> currentTurn = ListPool<SnapshotEntry>.Get();
 
-        if (playerState)
+        if (player.TryGetComponent<PlayerState>(out var playerState))
         {
             currentTurn.Add(new SnapshotEntry(playerState, playerState.GetCurrentState()));
+        }
+        if (player.transform.GetChild(0).TryGetComponent<AnimationController>(out var animationController))
+        {
+            currentTurn.Add(new SnapshotEntry(animationController, animationController.GetCurrentState()));
         }
         foreach (var entity in _currentLevelSnapshotables)
         {
