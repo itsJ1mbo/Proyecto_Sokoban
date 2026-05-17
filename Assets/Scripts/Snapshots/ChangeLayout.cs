@@ -53,8 +53,8 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
     
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (_gameManager.Undoing) return;
-        
+        if (_gameManager.Undoing || other.TryGetComponent<ReactiveCaller>(out _)) return;
+
         _isScalingOut = !_isScalingOut;
         Vector3 target = _isScalingOut ? _finalScale : Vector3.zero;
 

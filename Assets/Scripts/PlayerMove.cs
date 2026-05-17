@@ -1,8 +1,6 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -22,7 +20,7 @@ public class PlayerMove : MonoBehaviour
     private Vector3 _targetPos;
     private Vector3 _dir;
     private float _halfSquares;
-    private bool _moving;
+    private bool _moving; 
 
     public bool RequestMove(Vector2 input, Action onFinish)
     {
@@ -31,10 +29,14 @@ public class PlayerMove : MonoBehaviour
         _dir = GetDirection(input).normalized;
         _targetPos = _tr.position + _dir * _squaresPerMove;
 
-        if (Physics2D.Raycast(_tr.position, _dir, _halfSquares, _wallMask))
+        RaycastHit2D hitWall = Physics2D.Raycast(_tr.position, _dir, _halfSquares, _wallMask);
+        if (hitWall.collider)
         {
-            _moving = false;
-            return false;
+            if (hitWall.collider.GetComponent<Wall>().IsWalling())
+            {
+                _moving = false;
+                return false;
+            }
         }
 
         RaycastHit2D hit = Physics2D.Raycast(_tr.position, _dir, _halfSquares, _boxMask);
@@ -90,7 +92,7 @@ public class PlayerMove : MonoBehaviour
             })
         );
     }
-    
+
     private void Awake()
     {
         _tr = transform;
