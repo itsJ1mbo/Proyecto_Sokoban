@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,14 +7,26 @@ public class InputManager : MonoBehaviour
     public static InputManager Instance { get; private set; }
 
     [SerializeField] private InputActionReference _moveAction;
-    [SerializeField] private GameObject _player;
 
     [SerializeField] private float _noInputTime;
 
+    private PlayerInput _playerInput;
+    private GameObject _player;
     private AnimationController _anim;
     private ParticleEmitter _dust;
     private PlayerMove _playerMove;
     private float _time;
+
+    public void SetPlayer(GameObject player)
+    {
+        _player = player;
+
+        _playerMove = _player.GetComponent<PlayerMove>();
+        _anim = _player.GetComponentInChildren<AnimationController>();
+        _dust = _player.GetComponentInChildren<ParticleEmitter>();
+
+        _playerInput.SwitchCurrentActionMap("Player");
+    }
 
     public void GotInput()
     {
@@ -32,6 +45,12 @@ public class InputManager : MonoBehaviour
             _anim.SetDirection(input);
             _dust.Emit(input);
         }
+    }
+
+    private void OnEnable()
+    {
+        if (_playerMove)
+            _playerMove.enabled = true;
     }
 
     // Update is called once per frame
@@ -57,6 +76,11 @@ public class InputManager : MonoBehaviour
         if (!Instance)
         {
             Instance = this;
+
+            _playerInput = GetComponent<PlayerInput>();
+            _playerInput.actions.Disable();
+            _playerInput.SwitchCurrentActionMap("UI");
+
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -65,10 +89,9 @@ public class InputManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void OnDisable()
     {
-        _playerMove = _player.GetComponent<PlayerMove>();
-        _anim = _player.GetComponentInChildren<AnimationController>();
-        _dust = _player.GetComponentInChildren<ParticleEmitter>();
+        if (_playerMove)
+            _playerMove.enabled = false;
     }
 }

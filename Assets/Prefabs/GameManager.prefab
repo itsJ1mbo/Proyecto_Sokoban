@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bce9d4297aee5104f8f4178552b70a36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _player: {fileID: 7400957297531627522, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}
+  _playerPrefab: {fileID: 7400957297531627522, guid: 8c16c77ab1a7ba54597b852ff3815a5e, type: 3}

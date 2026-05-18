@@ -20,4 +20,9 @@ public class FloatEffect : MonoBehaviour
 
         transform.localPosition = new Vector3(transform.localPosition.x, newY, transform.localPosition.z);
     }
+
+    private void OnDestroy()
+    {
+        transform.DOKill();
+    }
 }

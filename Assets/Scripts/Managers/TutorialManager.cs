@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 
@@ -29,5 +30,11 @@ public class TutorialManager : MonoBehaviour
             {
                 _arrows.GetComponent<ParticleEmitter>().Emit();
             });
+    }
+
+    private void OnDestroy()
+    {
+        _wasd.DOKill();
+        _arrows.DOKill();
     }
 }

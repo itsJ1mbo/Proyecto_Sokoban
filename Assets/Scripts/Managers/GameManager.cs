@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,12 +15,12 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public bool Undoing { get; private set; }
 
-    [SerializeField] private GameObject _player;
+    [SerializeField] private GameObject _playerPrefab;
     
     private Dictionary<GameObject, PushableObject> _pushableCache = new Dictionary<GameObject, PushableObject>();
     
+    private GameObject _player;
     private CinemachineCamera _camera;
-    private PlayerMove _playerMove;
 
     private LevelManager _levelManager;
     private UndoManager _undoManager;
@@ -37,14 +38,14 @@ public class GameManager : MonoBehaviour
 
     public void NextLevel()
     {
-        _playerMove.enabled = false;
+        _inputManager.enabled = false;
         _player.GetComponentInChildren<AnimationController>().Move(false);
         _levelManager.NextLevel(_player);
     }
 
     public void SetLevelById(int id)
     {
-        _playerMove.enabled = false;
+        _inputManager.enabled = false;
         _levelManager.SetLevelById(id, _player);
     }
 
@@ -54,7 +55,7 @@ public class GameManager : MonoBehaviour
         
         _camera = info.LevelCamera;
         
-        _playerMove.enabled = true;
+        _inputManager.enabled = true;
     }
 
     public void RequestUndo(InputAction.CallbackContext context)
@@ -96,7 +97,35 @@ public class GameManager : MonoBehaviour
                 break;
         }
     }
-    
+
+    public void StartGame()
+    {
+        TransitionManager.Instance.Transition(() => SceneManager.LoadSceneAsync("Game"));
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+
+    private void OnGameStarted(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "Game") return;
+
+        _player = Instantiate(_playerPrefab, Vector3.zero, Quaternion.identity);
+        _inputManager.SetPlayer(_player);
+        NextLevel();
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnGameStarted;
+    }
+
     private void Awake()
     {
         if (!Instance)
@@ -115,9 +144,10 @@ public class GameManager : MonoBehaviour
         _levelManager = LevelManager.Instance;
         _undoManager = UndoManager.Instance;
         _inputManager = InputManager.Instance;
+    }
 
-        _playerMove = _player.GetComponent<PlayerMove>();
-        
-        _levelManager.NextLevel(_player);
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnGameStarted;
     }
 }
