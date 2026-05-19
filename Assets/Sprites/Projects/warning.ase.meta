@@ -137,7 +137,7 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 16
+      width: 17
       height: 16
     spriteID: 6317cc8b8e2ab934dbb226c217924890
     spriteBone: []
@@ -158,7 +158,7 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 28
-      width: 16
+      width: 17
       height: 16
     spriteID: 4c57775007c1979488c4e95822b0a43e
     spriteBone: []
@@ -190,7 +190,7 @@ ScriptedImporter:
       cellRect:
         x: 0
         y: 0
-        width: 16
+        width: 17
         height: 16
       spriteId: 6317cc8b8e2ab934dbb226c217924890
     - name: Frame_1
@@ -199,7 +199,7 @@ ScriptedImporter:
       cellRect:
         x: 0
         y: 0
-        width: 16
+        width: 17
         height: 16
       spriteId: 4c57775007c1979488c4e95822b0a43e
     linkedCells: []
@@ -211,5 +211,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 16, y: 16}
+  canvasSize: {x: 17, y: 16}
   previousTextureSize: {x: 32, y: 64}
