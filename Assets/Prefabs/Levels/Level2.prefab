@@ -286,7 +286,7 @@ GameObject:
   - component: {fileID: 2000528879905474797}
   - component: {fileID: 3335909437010723745}
   m_Layer: 0
-  m_Name: Suelo (2)
+  m_Name: FloorBase_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -652,12 +652,12 @@ GameObject:
   - component: {fileID: 1814134959732184414}
   - component: {fileID: 5963066344347865871}
   m_Layer: 0
-  m_Name: Square
+  m_Name: GlassSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1814134959732184414
 Transform:
   m_ObjectHideFlags: 0
@@ -668,7 +668,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 4, y: 2, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 11, y: 11, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5922986469816814486}
@@ -1390,12 +1390,12 @@ GameObject:
   - component: {fileID: 6841946524658780709}
   - component: {fileID: 3871847865886177416}
   m_Layer: 0
-  m_Name: Square (1)
+  m_Name: GlassCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2205834307765304177
 Transform:
   m_ObjectHideFlags: 0
@@ -1406,7 +1406,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 4, y: 2, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: -0}
+  m_LocalScale: {x: 11, y: 11, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1959642478087393331}
@@ -3054,7 +3054,7 @@ GameObject:
   - component: {fileID: 4558150596882358338}
   - component: {fileID: 1971438296176223827}
   m_Layer: 0
-  m_Name: Suelo (3)
+  m_Name: FloorBase_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3328,7 +3328,7 @@ GameObject:
   - component: {fileID: 6094955644921580304}
   - component: {fileID: 7577629007213430952}
   m_Layer: 0
-  m_Name: Fondo
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3510,7 +3510,7 @@ GameObject:
   - component: {fileID: 573066067122693606}
   - component: {fileID: 4192366209200519957}
   m_Layer: 0
-  m_Name: Suelo (1)
+  m_Name: FloorBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3954,6 +3954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec940cea2cdeda24ba89641cb8d80ef9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalComponent
+  _canWin: 1
 --- !u!1 &7563360842900846081
 GameObject:
   m_ObjectHideFlags: 0
@@ -5339,7 +5340,7 @@ GameObject:
   - component: {fileID: 5390539977488032046}
   - component: {fileID: 578000484788162743}
   m_Layer: 0
-  m_Name: Suelo
+  m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

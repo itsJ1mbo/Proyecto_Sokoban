@@ -5,7 +5,6 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
 {
     [SerializeField] private Transform _inverterObject;
     [SerializeField] private Transform _inverterObjectSprite;
-    [SerializeField] private Vector3 _finalScale;
     
     [Header("Propiedades de la animacion")]
     [Space(7)]
@@ -20,10 +19,10 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
     
     private bool _isScalingOut;
 
-    private void Change(Vector3 targetScale)
+    private void Change(bool b)
     {
-        _inverterObject.localScale = targetScale;
-        _inverterObjectSprite.localScale = _inverterObject.localScale;
+        _inverterObject.gameObject.SetActive(b);
+        _inverterObjectSprite.gameObject.SetActive(b);
 
         _gameManager.GetCamera().transform.DOShakeRotation(_duration, _shakeForce, _vibrato, _randomness, false);
     }
@@ -51,9 +50,8 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
 
         _isScalingOut = !_isScalingOut;
         _detector.SetInverterState(_isScalingOut);
-        Vector3 target = _isScalingOut ? _finalScale : Vector3.zero;
 
-        Change(target);
+        Change(_isScalingOut);
     }
 
     private void Start()
