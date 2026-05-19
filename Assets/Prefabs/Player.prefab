@@ -194,37 +194,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4941655368007855835, guid: ff30b480eea94034e9d8949972645c18, type: 3}
-      propertyPath: m_SortingOrder
-      value: 500
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 614362612407623944, guid: ff30b480eea94034e9d8949972645c18, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8338269996677857045}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff30b480eea94034e9d8949972645c18, type: 3}
---- !u!1 &111189336395731117 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 614362612407623944, guid: ff30b480eea94034e9d8949972645c18, type: 3}
-  m_PrefabInstance: {fileID: 652355189767647653}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8338269996677857045
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 111189336395731117}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c17572e403e084fa3eb58c12f01d82, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloatEffect
-  _distance: 0.1
-  _speed: 1.5
 --- !u!4 &2281003603808791194 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1633224639185623871, guid: ff30b480eea94034e9d8949972645c18, type: 3}

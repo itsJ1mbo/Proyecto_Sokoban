@@ -1335,6 +1335,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6950667232017557218, guid: dc8b2d1fa5037ba468c219d1a7903e98, type: 3}
+      propertyPath: _transitionDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8338970021391577795, guid: dc8b2d1fa5037ba468c219d1a7903e98, type: 3}
       propertyPath: m_Name
       value: TransitionManager

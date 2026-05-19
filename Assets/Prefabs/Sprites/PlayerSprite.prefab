@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5288445549246117317}
   - component: {fileID: 5653960323621416342}
   - component: {fileID: 4874652457955975532}
+  - component: {fileID: 8464927202336191296}
   m_Layer: 3
   m_Name: PlayerSprite
   m_TagString: Untagged
@@ -84,7 +85,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 200
+  m_SortingOrder: 500
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5774870949974214949, guid: 24a555d49f86a4549a70650ee93a1e44, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -145,6 +146,20 @@ MonoBehaviour:
   _system:
   - {fileID: 5519982398699496803}
   - {fileID: 7607342107849195461}
+--- !u!114 &8464927202336191296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614362612407623944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c17572e403e084fa3eb58c12f01d82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloatEffect
+  _distance: 0.1
+  _speed: 1.5
 --- !u!1 &1646852460707212115
 GameObject:
   m_ObjectHideFlags: 0

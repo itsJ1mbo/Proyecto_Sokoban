@@ -1,14 +1,11 @@
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class ChangeLayout : MonoBehaviour, ISnapshotable
 {
     [SerializeField] private Transform _inverterObject;
+    [SerializeField] private Transform _inverterObjectSprite;
     [SerializeField] private Vector3 _finalScale;
-
-    [SerializeField] private UnityEvent _onLayoutChangeStart;
-    [SerializeField] private UnityEvent _onLayoutChangeEnd;
     
     [Header("Propiedades de la animacion")]
     [Space(7)]
@@ -19,20 +16,16 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
     [SerializeField] private bool _fixed;
 
     private GameManager _gameManager;
+    private ProximityDetector _detector;
     
     private bool _isScalingOut;
 
     private void Change(Vector3 targetScale)
     {
         _inverterObject.localScale = targetScale;
+        _inverterObjectSprite.localScale = _inverterObject.localScale;
 
-        _onLayoutChangeStart?.Invoke();
-
-        _gameManager.GetCamera().transform.DOShakeRotation(_duration, _shakeForce, _vibrato, _randomness, false)
-            .OnComplete(() =>
-            {
-                _onLayoutChangeEnd?.Invoke();
-            });
+        _gameManager.GetCamera().transform.DOShakeRotation(_duration, _shakeForce, _vibrato, _randomness, false);
     }
     
     public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState 
@@ -46,6 +39,7 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
         _isScalingOut = !_isScalingOut;
         
         _inverterObject.localScale = state.Scale;
+        _inverterObjectSprite.localScale = _inverterObject.localScale;
         enabled = state.Enabled;
         
         seq.Join(_gameManager.GetCamera().transform.DOShakeRotation(duration, _shakeForce, _vibrato, _randomness, false));
@@ -56,6 +50,7 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
         if (_gameManager.Undoing || other.TryGetComponent<ReactiveCaller>(out _)) return;
 
         _isScalingOut = !_isScalingOut;
+        _detector.SetInverterState(_isScalingOut);
         Vector3 target = _isScalingOut ? _finalScale : Vector3.zero;
 
         Change(target);
@@ -64,5 +59,7 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
     private void Start()
     {
         _gameManager = GameManager.Instance;
+
+        _detector = GetComponentInChildren<ProximityDetector>();
     }
 }

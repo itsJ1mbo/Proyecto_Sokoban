@@ -32,7 +32,15 @@ public class PlayerMove : MonoBehaviour
         RaycastHit2D hitWall = Physics2D.Raycast(_tr.position, _dir, _halfSquares, _wallMask);
         if (hitWall.collider)
         {
-            if (hitWall.collider.GetComponent<Wall>().IsWalling())
+            if (hitWall.collider.TryGetComponent<Wall>(out var wall))
+            {
+                if(wall.IsWalling())
+                {
+                    _moving = false;
+                    return false;
+                }
+            }
+            else
             {
                 _moving = false;
                 return false;
