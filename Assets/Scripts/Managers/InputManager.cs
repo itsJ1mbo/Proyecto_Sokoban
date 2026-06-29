@@ -56,6 +56,8 @@ public class InputManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!_player) return;
+
         Vector2 input = _moveAction.action.ReadValue<Vector2>();
         if (input != Vector2.zero)
         {
