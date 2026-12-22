@@ -30,15 +30,21 @@ public class ChangeLayout : MonoBehaviour, ISnapshotable
     public UndoManager.ObjectState GetCurrentState() => new UndoManager.ObjectState 
     {
         Scale = _inverterObject.localScale,
-        Enabled = enabled
+        Enabled = enabled,
+        ActiveSelf = _inverterObject.gameObject.activeSelf,
+        SpriteActiveSelf = _inverterObjectSprite.gameObject.activeSelf,
+        InverterActive = _isScalingOut
     };
 
     public void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration)
     {
-        _isScalingOut = !_isScalingOut;
+        _isScalingOut = state.InverterActive;
         
         _inverterObject.localScale = state.Scale;
         _inverterObjectSprite.localScale = _inverterObject.localScale;
+        _inverterObject.gameObject.SetActive(state.ActiveSelf);
+        _inverterObjectSprite.gameObject.SetActive(state.SpriteActiveSelf);
+        _detector.SetInverterState(state.InverterActive);
         enabled = state.Enabled;
         
         seq.Join(_gameManager.GetCamera().transform.DOShakeRotation(duration, _shakeForce, _vibrato, _randomness, false));

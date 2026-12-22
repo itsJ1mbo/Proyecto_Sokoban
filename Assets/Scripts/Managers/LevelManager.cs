@@ -31,7 +31,7 @@ public class LevelManager : MonoBehaviour
             Destroy(_currentLevelObj);
         }
         
-        _currentLevelId++;
+        _currentLevelId = ++_currentLevelId % _levels.GetLevelCount();
         _currentLevelObj = InstantiateLevel(player);
     }
 

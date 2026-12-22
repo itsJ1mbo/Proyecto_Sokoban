@@ -13,12 +13,18 @@ public class UndoManager : MonoBehaviour
         public Vector3 Scale;
         public bool Enabled;
         public bool Flipped;
+        public bool ActiveSelf;
+        public bool SpriteActiveSelf;
+        public bool InverterActive;
 
         public bool Equals(ObjectState other)
         {
             return Position == other.Position &&
                    Scale == other.Scale &&
-                   Enabled == other.Enabled;
+                   Enabled == other.Enabled &&
+                   ActiveSelf == other.ActiveSelf &&
+                   SpriteActiveSelf == other.SpriteActiveSelf &&
+                   InverterActive == other.InverterActive;
         }
 
         public static bool operator ==(ObjectState left, ObjectState right)
@@ -32,7 +38,8 @@ public class UndoManager : MonoBehaviour
         }
 
         public override bool Equals(object obj) => obj is ObjectState other && Equals(other);
-        public override int GetHashCode() => HashCode.Combine(Position, Scale, Enabled);
+        public override int GetHashCode() => HashCode.Combine(
+            Position, Scale, Enabled, ActiveSelf, SpriteActiveSelf, InverterActive);
     }
 
     private struct SnapshotEntry

@@ -11,5 +11,7 @@ namespace Objects
         {
             return _levels[id];    
         }
+        
+        public int GetLevelCount() => _levels.Length;
     }
 }
