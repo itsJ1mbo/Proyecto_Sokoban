@@ -50,7 +50,25 @@ if (hit.collider)
 
 #### Inversión reactiva
 
-`ChangeLayout` activa o desactiva la zona del inversor. `ReactiveCaller` notifica cambios mediante `IInverterReactive`; cada componente aplica su regla. Por ejemplo, `Wall` decide si bloquea así:
+`ChangeLayout` activa o desactiva la zona del inversor. `ReactiveCaller` notifica cambios mediante `IInverterReactive`:
+
+```csharp
+public class Wall : MonoBehaviour, IInverterReactive
+{
+    private bool _inverted;
+
+    public bool IsWalling()
+    {
+        return !_inverted;
+    }
+
+    public void OnInversionChanged(bool isInverted)
+    {
+        _inverted = isInverted;
+    }
+}
+```
+ Cada componente aplica su regla. Por ejemplo, `Wall` decide si bloquea así:
 
 ```csharp
 public bool IsWalling()
@@ -64,10 +82,39 @@ public void OnInversionChanged(bool isInverted)
 }
 ```
 
-#### Snapshots y niveles
+#### Snapshots
 
-Cada movimiento aceptado guarda el jugador, su animación y los componentes `ISnapshotable` del nivel en una pila de snapshots. Al deshacer, se comparan estados y se restauran los objetos modificados dentro de una secuencia DOTween:
+Cada movimiento aceptado (una vez termina el tween de movimiento) guarda el jugador, su animación y los componentes `ISnapshotable` del nivel en una pila de snapshots. 
+```csharp
+public void SaveSnapshot(GameObject player)
+    {
+        List<SnapshotEntry> currentTurn = ListPool<SnapshotEntry>.Get();
 
+        if (player.TryGetComponent<PlayerState>(out var playerState))
+        {
+            currentTurn.Add(new SnapshotEntry(playerState, playerState.GetCurrentState()));
+        }
+        if (player.transform.GetChild(0).TryGetComponent<AnimationController>(out var animationController))
+        {
+            currentTurn.Add(new SnapshotEntry(animationController, animationController.GetCurrentState()));
+        }
+        foreach (var entity in _currentLevelSnapshotables)
+        {
+            currentTurn.Add(new SnapshotEntry(entity, entity.GetCurrentState()));
+        }
+
+        _history.Push(currentTurn);
+    }
+```
+Al deshacer, se comparan estados y se restauran los objetos modificados dentro de una secuencia DOTween:
+
+```csharp
+public interface ISnapshotable
+{
+    UndoManager.ObjectState GetCurrentState();
+    void RestoreState(UndoManager.ObjectState state, Sequence seq, float duration);
+}
+```
 ```csharp
 foreach (var entry in lastTurn)
 {
@@ -75,9 +122,29 @@ foreach (var entry in lastTurn)
     entry.Entity.RestoreState(entry.State, undoSequence, _undoDuration);
 }
 ```
-
+#### Niveles
 Los niveles son prefabs enumerados en [`Levels.asset`](Assets/Scripts/Objects/Levels.asset). `Level` recopila cajas, cámara y componentes snapshotables; `LevelManager` instancia el prefab y notifica el cambio a `GameManager` y `UndoManager`.
+```csharp
+private GameObject InstantiateLevel(GameObject player)
+    {
+        GameObject levelObj = Instantiate(_levels.GetLevelById(_currentLevelId), Vector3.zero, Quaternion.identity);
+        _currentLevel = levelObj.GetComponent<Level>();
+        
+        player.transform.position = _currentLevel.GetPlayerSpawn().position;
 
+        LevelInfo info = new LevelInfo()
+        {
+            Id = _currentLevelId,
+            PushableObjects = _currentLevel.GetBoxesInLevel(),
+            SnapshotableObjects = _currentLevel.GetSnapshotables(),
+            LevelCamera = _currentLevel.GetLevelCamera()
+        };
+        
+        _onLevelLoaded?.Invoke(info);
+        
+        return levelObj;
+    }
+```
 #### URP, shaders y postprocesado
 
 El proyecto configura URP con el renderer 2D en [`UniversalRP.asset`](Assets/Settings/UniversalRP.asset) y [`Renderer2D.asset`](Assets/Settings/Renderer2D.asset). Este último ejecuta tres `FullScreenPassRendererFeature` activos: [`GridTransition`](Assets/Materials/GridTransition.shadergraph), [`Bazel`](Assets/Materials/Bazel.shadergraph) y [`Scanlines`](Assets/Materials/Scanlines.shadergraph). `TransitionManager` anima la propiedad global `_progress` para controlar el shader de transición. Los Shader Graph [`Background_0`](Assets/Materials/Background_0.shadergraph), [`Background_1`](Assets/Materials/Background_1.shadergraph) y [`Background_2`](Assets/Materials/Background_2.shadergraph) se usan en prefabs de nivel como materiales de fondo.
@@ -104,11 +171,6 @@ Las escenas `Menu` y `Game` comparten el [`Global Volume Profile`](Assets/Scenes
 | Inversión y reglas reactivas | [`ChangeLayout.cs`](Assets/Scripts/Snapshots/ChangeLayout.cs), [`ReactiveCaller.cs`](Assets/Scripts/ReactiveCaller.cs), [`Wall.cs`](Assets/Scripts/Wall.cs), [`GoalComponent.cs`](Assets/Scripts/GoalComponent.cs) |
 | Datos y carga de niveles | [`Levels.asset`](Assets/Scripts/Objects/Levels.asset), [`Levels.cs`](Assets/Scripts/Objects/Levels.cs), [`LevelManager.cs`](Assets/Scripts/Managers/LevelManager.cs), [`Level.cs`](Assets/Scripts/Level.cs) |
 
-#### Pendiente de corregir
-
-- `ObjectState.Equals` no compara el campo `Flipped`; por ello, el historial puede considerar que la orientación del personaje no cambió y omitir su restauración.
-- Al completar el tercer nivel, `LevelManager` incrementa el índice y `Levels.GetLevelById` accede al array sin comprobar el límite. Falta definir una pantalla o acción de fin de juego.
-
 ### Tecnologías
 
 - C# y Unity 6 (proyecto 2D con URP)
@@ -117,3 +179,4 @@ Las escenas `Menu` y `Game` comparten el [`Global Volume Profile`](Assets/Scenes
 - Cinemachine
 - TextMesh Pro
 - ScriptableObjects, prefabs, eventos y componentes de Unity
+- Shader y Shader Graph
